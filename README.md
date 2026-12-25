@@ -1,0 +1,118 @@
+# FENDRA
+
+### [▶ Try Fendra in your browser](https://fendra.it/)
+
+> **This is a demo.** Fendra is still in development: things will change, and you may find bugs.
+>
+> **Made with the help of artificial intelligence.**
+
+**Slice the rhythm.** Fendra is a rhythm game about cutting: you never click. Move your mouse or pen through each note, from any direction, exactly on the beat.
+
+![Fendra gameplay](images/gameplay.gif)
+
+## Download
+
+### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
+
+Demo version 0.15, free, about 65 MB. For Windows 10 or 11, 64 bit.
+
+1. Download the zip and extract it into a folder.
+2. Open `Fendra.exe`. There is nothing to install.
+3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
+4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15
+
+- **Practice mode:** choose a part of a song, slow it down and repeat it as long as you like.
+- **Three new mods:** Slow Beat and Wide Cut make a map easier for fewer points. No Miss ends the run at your first miss.
+- **Teams:** split a room in two, up to 4 v 4. The higher total wins.
+- **Song vote:** everyone in the room can suggest a song and vote.
+- **Colour-blind colours:** two new sets for notes, ratings and ranks.
+- **Map of the month:** vote for the maps published this month. The winner becomes ranked and its author gets a title.
+- **Report a problem** from the settings. You see which PC details are sent.
+- Rooms need everyone on 0.15, so ask your friends to update too.
+
+### Added in 0.14.2
+
+- **The tutorial talks:** a voice explains every step in English, with subtitles in all 12 languages.
+- **Learn on the beat:** music plays through the whole tutorial and the notes follow it.
+- Prefer silence? Turn the voice off in the tutorial and keep the subtitles.
+
+### Added in 0.14.1
+
+- **Mouse sensitivity** with direct input and a test area.
+- **Any resolution:** pick one from the list or type your own. The play area is the same for everyone.
+- **Skip** long parts without notes with SPACE, save a screenshot with F12, and choose the chat key.
+- Pick the screen, use fewer frames in menus, and mute the game in the background.
+
+### Added in 0.14
+
+- **Encrypted multiplayer:** online rooms and live matches now use an encrypted connection.
+- Players on older versions can't see rooms made with 0.14, so ask your friends to update too. Your maps and scores are kept.
+
+### Added in 0.13.3
+
+- **See you soon:** a short animation says goodbye when you quit. Any key or click skips it.
+- **The menu opens with Neon Lights,** in time with the opening intro.
+
+### Fixed in 0.13.2
+
+- **Fixed the opening intro:** on some PCs it vanished after a moment.
+
+### Added in 0.13.1
+
+- **New profiles:** play time, plays, first places, longest combo, best results and how many SS, S, A, B, C and D ranks you have.
+- **Avatar and banner:** add your own images from your profile and crop them before saving. Avatars show in the leaderboards, chat, online list and rooms.
+- **Report an image:** press the red flag on a profile. The admin checks it and can remove it.
+- **Opening intro** with a voice. Any key or click skips it, and you can turn it off in the settings.
+
+### Added in 0.13
+
+- **Simpler menu**, live spectators, chat (F9), an online list with ranks, friends, replays, daily challenge, goals and ranked community maps.
+
+## How to play
+
+A white line moves towards each note. When it reaches the coloured bar, cut through it.
+
+| Note | What to do |
+| --- | --- |
+| **Normal** | Cross it once, from any direction. The arrows suggest the smoothest way. |
+| **Double** | Two lines: cross it from either side, then come back. |
+| **Stream** | A row of wide bars: cut the first one on the beat, then follow the bright line through all the others. |
+
+Misses cost life. Clean cuts restore it, and a high combo restores it faster. If you run out, you fail the song. Prefer to practise? Press **Practice** in the song list: choose a part, slow it down and repeat it. You can't fail there, and no score is saved.
+
+## Features
+
+- **7 original songs, 21 maps:** synthwave, rock, metal and dubstep. Rock, metal and dubstep songs end with an *Extreme* difficulty.
+- **Map editor:** load your own mp3, ogg or wav file. Fendra looks for the BPM, suggests a first draft, and lets you place notes while the music plays.
+- **Multiplayer:** rooms for up to 8 players, online or on your local network, with teams and song votes. Custom maps are sent to the other players automatically.
+- **Flow Points:** a performance rating based on difficulty, accuracy and combo.
+- **Mods and online leaderboard:** make a map harder for more points or easier for fewer, then climb the ranking.
+- **Community maps:** publish what you make and play what others made. Approved maps become ranked.
+- **Friends, chat and spectators:** talk, invite and watch each other play.
+- **Daily challenge, goals and replays.**
+- **Collections:** group your favourite songs and filter the list.
+- **Skins:** change colours, cursor and hit sound.
+- **12 languages:** English, Italian, Spanish, French, German, Portuguese, Japanese, Korean, Chinese, Russian, Polish and Turkish.
+
+## Screenshots
+
+| | |
+| --- | --- |
+| ![Song list](images/select.png) | ![Playing a map](images/play.png) |
+| ![Map editor](images/editor.png) | ![Main menu](images/menu.png) |
+| ![Player profile](images/profile.png) | ![Opening intro](images/intro.png) |
+| ![Watching a match live](images/live.png) | ![Chat and online players](images/chat.png) |
+
+## Good to know
+
+- Found a problem? Press **Report a problem** in the settings, or [open an issue](https://github.com/MrTrapatv/fendra/issues) and say what happened.
+- Online rooms go through the Fendra server. Rooms on your local network work without the internet.
+- With an account, other players see your name, avatar, banner, play time, your results, your replays, your published maps and whether you are online, never your email. You can hide your online status and stop others from watching you in the settings. You can delete the account at any time from the game.
+- Your maps, skins and scores are saved in `%APPDATA%\SlashRhythmGame`, so they stay when the game updates. If you have an older version, the main menu offers the update.
+- Language packs live in [fendra-lingue](https://github.com/MrTrapatv/fendra-lingue).
+
+## Credits
+
+Fendra was made with the help of artificial intelligence. Music and sounds were made for this game. The voice in the intro is synthetic, made with Kokoro-82M (Apache 2.0). Fendra is built with [Godot Engine](https://godotengine.org) (MIT license) and uses the Chakra Petch, Noto Sans and Exo 2 fonts (SIL Open Font License). The full license texts are in the `licenses` folder of the download.

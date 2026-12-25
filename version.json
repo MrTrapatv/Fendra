@@ -1,0 +1,14 @@
+{
+ "version": "0.15",
+ "notes": {
+  "it": "Allenamento su un pezzo di brano, tre mod nuove, squadre e voto del brano nelle stanze, colori per daltonici, mappa del mese e segnalazione dei problemi dal gioco.",
+  "en": "Practice any part of a song, three new mods, teams and song votes in rooms, colour-blind colours, map of the month and problem reports from the game."
+ },
+ "files": {
+  "Windows": {
+   "path": "download/Fendra_Windows.zip",
+   "size": 67640879,
+   "sha256": "1135e781c47109176cdcc746d75c9a130fef69e6a7dffcb411d31c85feb7a6be"
+  }
+ }
+}
