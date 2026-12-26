@@ -1,14 +1,14 @@
 {
- "version": "0.15.3",
+ "version": "0.15.4",
  "notes": {
-  "it": "Nell'editor la linea del tempo mostra l'onda vera della canzone, molto più precisa: i colpi si vedono bene e sai dove mettere le note.",
-  "en": "The editor timeline now shows the song's real waveform in much finer detail: hits stand out, so you can see where notes go."
+  "it": "Correzioni: nell'editor premere tasti mentre trascini una nota non crea più errori, le mappe online si aggiornano per davvero e l'anteprima di certe canzoni non ricomincia più di continuo.",
+  "en": "Fixes: pressing keys while dragging a note in the editor no longer causes errors, online maps now really update, and some song previews no longer keep restarting."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67647444,
-   "sha256": "67d2f0ae6ed578b99748598d75a36eb7cb128d676c5c71af5ff84e3da2113578"
+   "size": 67647500,
+   "sha256": "1251422965ce46babc8f1d7f1bf95f5d090e5a62b82f4089592d2f55940b98b1"
   }
  }
 }

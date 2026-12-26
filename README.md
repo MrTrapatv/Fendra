@@ -14,16 +14,24 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.3, free, about 65 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.4, free, about 65 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
 
-### What's new in 0.15.3
+### What's new in 0.15.4
 
-You can still play in rooms with friends on 0.15, 0.15.1 or 0.15.2.
+Only fixes. You can still play in rooms with friends on any 0.15 version.
+
+- **Editor:** pressing keys or right-clicking while you drag a note, in the arena or on the timeline, no longer causes errors or moves the wrong note.
+- **Online maps:** updating a map whose notes did not change now really brings its new title, song and preview.
+- **Song list:** the preview of some songs no longer keeps restarting.
+- **Settings:** choosing a key and then changing page no longer leaves the game waiting for that key.
+- Other small fixes.
+
+### Added in 0.15.3
 
 - **Editor:** the timeline shows the song's real waveform in much finer detail. Hits stand out, so you can see where to place notes.
 
