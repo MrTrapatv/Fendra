@@ -1,14 +1,14 @@
 {
- "version": "0.15.2",
+ "version": "0.15.3",
  "notes": {
-  "it": "Editor corretto: le linee dei battiti non spariscono più quando allarghi la linea del tempo e l'onda non trema mentre scorre.",
-  "en": "Editor fixes: beat lines no longer vanish when you zoom out the timeline, and the waveform no longer flickers while it scrolls."
+  "it": "Nell'editor la linea del tempo mostra l'onda vera della canzone, molto più precisa: i colpi si vedono bene e sai dove mettere le note.",
+  "en": "The editor timeline now shows the song's real waveform in much finer detail: hits stand out, so you can see where notes go."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67642844,
-   "sha256": "d82e3c6c779eca39e7c48ca3be35968425b981b7bbf74edb369d806054e69ee6"
+   "size": 67647444,
+   "sha256": "67d2f0ae6ed578b99748598d75a36eb7cb128d676c5c71af5ff84e3da2113578"
   }
  }
 }
