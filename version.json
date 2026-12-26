@@ -1,14 +1,14 @@
 {
- "version": "0.15",
+ "version": "0.15.1",
  "notes": {
-  "it": "Allenamento su un pezzo di brano, tre mod nuove, squadre e voto del brano nelle stanze, colori per daltonici, mappa del mese e segnalazione dei problemi dal gioco.",
-  "en": "Practice any part of a song, three new mods, teams and song votes in rooms, colour-blind colours, map of the month and problem reports from the game."
+  "it": "Solo correzioni: tasti nella chat, modifiche non salvate nell'editor, ESC nelle finestrelle, note mancanti nell'allenamento e altri difetti.",
+  "en": "Fixes only: keys while chatting, unsaved editor changes, ESC in pop-ups, missing notes in practice and other bugs."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67640879,
-   "sha256": "1135e781c47109176cdcc746d75c9a130fef69e6a7dffcb411d31c85feb7a6be"
+   "size": 67642621,
+   "sha256": "c490aaab2f9be8d390f443715cf18c911e0abd839db57d4a3f698e9f0edb0580"
   }
  }
 }
