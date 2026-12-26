@@ -14,16 +14,21 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.1, free, about 65 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.2, free, about 65 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
 
-### What's new in 0.15.1
+### What's new in 0.15.2
 
-Fixes only. You can still play in rooms with friends on 0.15.
+Fixes only. You can still play in rooms with friends on 0.15 or 0.15.1.
+
+- **Editor:** the beat lines no longer vanish when you zoom out the timeline.
+- **Editor:** the waveform no longer flickers while it scrolls.
+
+### Fixed in 0.15.1
 
 - **Chat:** typing over the song list no longer starts a match or changes song.
 - **Editor:** closing the game or opening a profile now asks before losing unsaved changes.

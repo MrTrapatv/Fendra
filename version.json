@@ -1,14 +1,14 @@
 {
- "version": "0.15.1",
+ "version": "0.15.2",
  "notes": {
-  "it": "Solo correzioni: tasti nella chat, modifiche non salvate nell'editor, ESC nelle finestrelle, note mancanti nell'allenamento e altri difetti.",
-  "en": "Fixes only: keys while chatting, unsaved editor changes, ESC in pop-ups, missing notes in practice and other bugs."
+  "it": "Editor corretto: le linee dei battiti non spariscono più quando allarghi la linea del tempo e l'onda non trema mentre scorre.",
+  "en": "Editor fixes: beat lines no longer vanish when you zoom out the timeline, and the waveform no longer flickers while it scrolls."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67642621,
-   "sha256": "c490aaab2f9be8d390f443715cf18c911e0abd839db57d4a3f698e9f0edb0580"
+   "size": 67642844,
+   "sha256": "d82e3c6c779eca39e7c48ca3be35968425b981b7bbf74edb369d806054e69ee6"
   }
  }
 }
