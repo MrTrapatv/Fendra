@@ -1,14 +1,14 @@
 {
- "version": "0.15.4",
+ "version": "0.15.5",
  "notes": {
-  "it": "Correzioni: nell'editor premere tasti mentre trascini una nota non crea più errori, le mappe online si aggiornano per davvero e l'anteprima di certe canzoni non ricomincia più di continuo.",
-  "en": "Fixes: pressing keys while dragging a note in the editor no longer causes errors, online maps now really update, and some song previews no longer keep restarting."
+  "it": "Correzioni: si possono di nuovo cambiare avatar e banner, aggiungere amici dal profilo, bloccare e segnalare con il tasto destro. Aggiornare una mappa scaricata non la tocca più mentre la usi.",
+  "en": "Fixes: you can change your avatar and banner again, add friends from a profile, block and report with a right click. Updating a downloaded map no longer touches it while you're using it."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67647500,
-   "sha256": "1251422965ce46babc8f1d7f1bf95f5d090e5a62b82f4089592d2f55940b98b1"
+   "size": 67650139,
+   "sha256": "cfb14a7a6c55bdc80a09a7185a990930c616b961f25ca03be9c937b6791eed79"
   }
  }
 }

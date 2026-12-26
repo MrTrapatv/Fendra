@@ -14,16 +14,25 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.4, free, about 65 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.5, free, about 65 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
 
-### What's new in 0.15.4
+### What's new in 0.15.5
 
 Only fixes. You can still play in rooms with friends on any 0.15 version.
+
+- **Profile:** the Choose and Remove buttons for your avatar and banner work again.
+- **Friends:** "Add friend" on a player's profile now sends the request. In the right-click menu, removing a friend, blocking and reporting work again.
+- **Results:** the button that corrects your sync can only be used once, so it no longer corrects twice.
+- **Online maps:** updating a downloaded map no longer replaces it while you are playing or editing it, and it stays selected and in your collections.
+- **Esc** closes the question on top, not the screen behind it.
+- Other small fixes.
+
+### Fixed in 0.15.4
 
 - **Editor:** pressing keys or right-clicking while you drag a note, in the arena or on the timeline, no longer causes errors or moves the wrong note.
 - **Online maps:** updating a map whose notes did not change now really brings its new title, song and preview.
