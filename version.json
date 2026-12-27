@@ -1,14 +1,18 @@
 {
- "version": "0.15.6_1",
+ "version": "0.15.7",
  "notes": {
-  "it": "Il trailer di Fendra 1.0 ora è più nitido e si apre in una finestra al centro dello schermo, con effetti in apertura e chiusura. Lo trovi nel menu.",
-  "en": "The Fendra 1.0 trailer is now sharper and opens in a window at the centre of the screen, with opening and closing effects. You can find it in the menu."
+  "it": "Nel menu c'è il conto alla rovescia per Fendra 1.0, che esce il 10 gennaio. In più: salvataggi più sicuri, trailer sistemato, aggiornamenti più grandi e altre correzioni.",
+  "en": "The menu now has a countdown to Fendra 1.0, out on January 10. Also: safer saves, a cleaner trailer, support for bigger updates and more fixes."
+ },
+ "coming": {
+  "version": "1.0",
+  "at": "2027-01-10T17:00:00Z"
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 96036839,
-   "sha256": "d49c2d7aa2266ca301a8990830e34885c6846cc4f20f031da504a6fe15b5cea4"
+   "size": 86771256,
+   "sha256": "0f62fdc1732a13dd69255957729414e539587de1699783b818e3617f01b2e723"
   }
  }
 }

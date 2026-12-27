@@ -1,5 +1,9 @@
 # FENDRA
 
+<p align="center"><a href="https://fendra.it/#launch"><img src="images/fendra_1_0.jpg" alt="Fendra 1.0, out January 10, 2027" width="900"></a></p>
+
+<p align="center"><b>Fendra 1.0 comes out on January 10, 2027, and it is no longer a demo.</b><br><a href="https://fendra.it/#launch">Watch the trailer and the countdown</a> · <a href="https://fendra.it/">fendra.it</a></p>
+
 ### [▶ Try Fendra in your browser](https://fendra.it/)
 
 > **This is a demo.** Fendra is still in development: things will change, and you may find bugs.
@@ -14,12 +18,23 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.6_1, free, about 92 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.7, free, about 83 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.7
+
+- **Countdown:** the menu shows how many days are left until Fendra 1.0.
+- **Safer saves:** settings, scores, goals, collections and maps no longer get damaged if the PC shuts down while the game is saving.
+- **Bigger updates:** the game can now download updates over 100 MB, such as 1.0.
+- **Trailer:** removed a small dark square that flickered in a corner. Pressing the button again from the keyboard no longer starts a second trailer over the first.
+- **Song list:** the length of a song and the names of the difficulties are no longer cut off.
+- **Readability:** the music bars no longer cover the text at the bottom of the screen.
+- **Memory:** the game no longer loses a little memory every time you change screen.
+- **Settings:** resetting them no longer shows the "What's new" window again.
 
 ### What's new in 0.15.6_1
 
