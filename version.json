@@ -1,14 +1,14 @@
 {
- "version": "0.15.5",
+ "version": "0.15.6",
  "notes": {
-  "it": "Correzioni: si possono di nuovo cambiare avatar e banner, aggiungere amici dal profilo, bloccare e segnalare con il tasto destro. Aggiornare una mappa scaricata non la tocca più mentre la usi.",
-  "en": "Fixes: you can change your avatar and banner again, add friends from a profile, block and report with a right click. Updating a downloaded map no longer touches it while you're using it."
+  "it": "Guarda dal menu il trailer di Fendra 1.0, che sta arrivando! In più: l'editor ritrova le modifiche non salvate se il gioco si chiude all'improvviso, e \"Segnala un bug\" nel menu.",
+  "en": "Watch the trailer for Fendra 1.0 from the menu: it's coming soon! Also: the editor recovers unsaved changes if the game closes unexpectedly, and there's a \"Report a bug\" button in the menu."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 67650139,
-   "sha256": "cfb14a7a6c55bdc80a09a7185a990930c616b961f25ca03be9c937b6791eed79"
+   "size": 89196937,
+   "sha256": "27ddca78061f4d05c3bcc6dbc1a49165ef3f9185de77f9f1ebe5336858249100"
   }
  }
 }
