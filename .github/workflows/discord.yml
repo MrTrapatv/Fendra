@@ -1,0 +1,34 @@
+name: Discord
+
+on:
+  push:
+    branches: [main]
+    paths: [version.json]
+  workflow_dispatch:
+    inputs:
+      job:
+        description: What should the bot do?
+        type: choice
+        options: [setup, announce]
+        default: setup
+
+permissions:
+  contents: read
+
+concurrency: discord
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            version.json
+            .github/discord
+          sparse-checkout-cone-mode: false
+      - run: node .github/discord/bot.mjs "$JOB"
+        env:
+          JOB: ${{ inputs.job || 'announce' }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
