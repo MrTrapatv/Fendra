@@ -1,8 +1,8 @@
 # FENDRA
 
-<p align="center"><a href="https://fendra.it/#launch"><img src="images/fendra_1_0.jpg" alt="Fendra 1.0, out January 10, 2027" width="900"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=sXUskJ9b2kQ"><img src="images/fendra_1_0.jpg" alt="Watch the Fendra 1.0 trailer, out January 10, 2027" width="900"></a></p>
 
-<p align="center"><b>Fendra 1.0 comes out on January 10, 2027, and it is no longer a demo.</b><br><a href="https://fendra.it/#launch">Watch the trailer and the countdown</a> · <a href="https://fendra.it/">fendra.it</a></p>
+<p align="center"><b>Fendra 1.0 comes out on January 10, 2027, and it is no longer a demo.</b><br><a href="https://www.youtube.com/watch?v=sXUskJ9b2kQ">▶ Watch the trailer on YouTube</a> · <a href="https://fendra.it/#launch">Countdown</a> · <a href="https://fendra.it/">fendra.it</a></p>
 
 ### [▶ Try Fendra in your browser](https://fendra.it/)
 
