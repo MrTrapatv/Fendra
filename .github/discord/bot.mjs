@@ -12,7 +12,7 @@ const PURPLE = 0xb03a8c;
 const TEXT = 0, VOICE = 2, CATEGORY = 4, MEMBER = 1, ROLE = 0;
 
 const BITS = {
-  CREATE_INSTANT_INVITE: 0, KICK_MEMBERS: 1, BAN_MEMBERS: 2, MANAGE_CHANNELS: 4, MANAGE_GUILD: 5, VIEW_AUDIT_LOG: 7,
+  KICK_MEMBERS: 1, BAN_MEMBERS: 2, MANAGE_CHANNELS: 4, MANAGE_GUILD: 5, VIEW_AUDIT_LOG: 7,
   VIEW_CHANNEL: 10, SEND_MESSAGES: 11, MANAGE_MESSAGES: 13, EMBED_LINKS: 14, READ_MESSAGE_HISTORY: 16, MENTION_EVERYONE: 17,
   CONNECT: 20, MANAGE_NICKNAMES: 27, MANAGE_ROLES: 28, MANAGE_THREADS: 34, CREATE_PUBLIC_THREADS: 35, CREATE_PRIVATE_THREADS: 36,
   SEND_MESSAGES_IN_THREADS: 38, MODERATE_MEMBERS: 40, PIN_MESSAGES: 51,
@@ -143,8 +143,8 @@ async function setup() {
   const result = await post(text(plan.welcomeIn), me, e => e.title === title, { embeds: [{ title, description: linked, color: PURPLE }], components: buttons(links) });
   say(`Welcome message: ${result}.`);
 
-  const invite = await discord('POST', `/channels/${text(plan.welcomeIn).id}/invites`, { max_age: 0, max_uses: 0 });
-  say(`The server is ready. Invite that never expires: https://discord.gg/${invite.code}`);
+  // No invite here: this log is public.
+  say('The server is ready.');
 }
 
 // Which version to announce: the same choice as the site. "next" is out, but the oldest games cannot download it by themselves.

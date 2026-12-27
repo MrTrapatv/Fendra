@@ -12,7 +12,7 @@ The bot always looks offline on Discord, because it only connects when it has so
 1. In the [Developer Portal](https://discord.com/developers/applications) create an application, and in **Bot** press **Reset Token**.
 2. Save the token in this repository as the Actions secret `DISCORD_BOT_TOKEN`. Never write it anywhere else.
 3. Add the bot to a server you own, with your Application ID at the end of this link:
-   `https://discord.com/oauth2/authorize?scope=bot&permissions=2253294866230455&client_id=`
+   `https://discord.com/oauth2/authorize?scope=bot&permissions=2253294866230454&client_id=`
 4. Run the **Discord** workflow. It prepares the server and announces the current version.
 
 The server must belong to the same Discord account that created the application.
