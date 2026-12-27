@@ -1,14 +1,14 @@
 {
- "version": "0.15.6",
+ "version": "0.15.6_1",
  "notes": {
-  "it": "Guarda dal menu il trailer di Fendra 1.0, che sta arrivando! In più: l'editor ritrova le modifiche non salvate se il gioco si chiude all'improvviso, e \"Segnala un bug\" nel menu.",
-  "en": "Watch the trailer for Fendra 1.0 from the menu: it's coming soon! Also: the editor recovers unsaved changes if the game closes unexpectedly, and there's a \"Report a bug\" button in the menu."
+  "it": "Il trailer di Fendra 1.0 ora è più nitido e si apre in una finestra al centro dello schermo, con effetti in apertura e chiusura. Lo trovi nel menu.",
+  "en": "The Fendra 1.0 trailer is now sharper and opens in a window at the centre of the screen, with opening and closing effects. You can find it in the menu."
  },
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 89196937,
-   "sha256": "27ddca78061f4d05c3bcc6dbc1a49165ef3f9185de77f9f1ebe5336858249100"
+   "size": 96036839,
+   "sha256": "d49c2d7aa2266ca301a8990830e34885c6846cc4f20f031da504a6fe15b5cea4"
   }
  }
 }
