@@ -1,8 +1,8 @@
 {
- "version": "0.15.8_1",
+ "version": "0.15.8_2",
  "notes": {
-  "it": "Nuovo ruolo Test Player, con l'etichetta accanto al nome nel profilo, in chat e in classifica. In più, l'accesso all'account è salvato in modo più sicuro. Nella schermata Amici i nomi con l'etichetta si leggono per intero.",
-  "en": "New Test Player role, with a tag next to the name on profiles, in chat and on the leaderboard. Also, your account sign-in is saved more safely. In Friends, names with a tag are no longer cut off."
+  "it": "La freccia di Windows non si vede più in partita e nel tutorial, il gioco si chiude del tutto quando esci e un avviso ti dice quando ricevi un messaggio privato.",
+  "en": "The Windows arrow no longer shows while you play or in the tutorial, the game closes completely when you quit, and a notice tells you when you get a private message."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_Windows.zip",
-   "size": 86771929,
-   "sha256": "01a2c05f415c240d27c4561af7a450662d541822e9c932d30ed815644fd25c1d"
+   "path": "download/Fendra_0_15_8_2_Windows.zip",
+   "size": 86777245,
+   "sha256": "37a03291c342af59d023c8db76b89ef66c4f4e19166ce840a3cd036ff9e5368d"
   }
  }
 }
