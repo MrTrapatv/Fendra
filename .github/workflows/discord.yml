@@ -3,32 +3,32 @@ name: Discord
 on:
   push:
     branches: [main]
-    paths: [version.json]
+    paths: [version.json, .github/workflows/discord.yml]
+  # By hand: announces the current version again.
   workflow_dispatch:
-    inputs:
-      job:
-        description: What should the bot do?
-        type: choice
-        options: [setup, announce]
-        default: setup
 
 permissions:
   contents: read
 
-concurrency: discord
-
 jobs:
-  bot:
+  announce:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
+          filter: blob:none
           sparse-checkout: |
-            version.json
-            .github/discord
+            /version.json
+            /.github/
           sparse-checkout-cone-mode: false
-      - run: node .github/discord/bot.mjs "$JOB"
+      # When announcements did not exist before this push, there is nothing to compare with: the current version is announced.
+      - run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE:.github/discord/announce.mjs"; then
+            git show "$BEFORE:version.json" > "$RUNNER_TEMP/before.json"
+          fi
+          node .github/discord/announce.mjs "$RUNNER_TEMP/before.json"
         env:
-          JOB: ${{ inputs.job || 'announce' }}
-          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          BEFORE: ${{ github.event.before }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
