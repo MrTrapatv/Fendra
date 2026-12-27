@@ -1,8 +1,8 @@
 {
- "version": "0.15.8",
+ "version": "0.15.8_1",
  "notes": {
-  "it": "Nuovo ruolo Test Player, con l'etichetta accanto al nome nel profilo, in chat e in classifica. In più, l'accesso all'account è salvato in modo più sicuro.",
-  "en": "New Test Player role, with a tag next to the name on profiles, in chat and on the leaderboard. Also, your account sign-in is saved more safely."
+  "it": "Nuovo ruolo Test Player, con l'etichetta accanto al nome nel profilo, in chat e in classifica. In più, l'accesso all'account è salvato in modo più sicuro. Nella schermata Amici i nomi con l'etichetta si leggono per intero.",
+  "en": "New Test Player role, with a tag next to the name on profiles, in chat and on the leaderboard. Also, your account sign-in is saved more safely. In Friends, names with a tag are no longer cut off."
  },
  "coming": {
   "version": "1.0",
@@ -11,8 +11,8 @@
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 86771623,
-   "sha256": "afcebd3776e5f1b5b0fac69be73f9845149397c7aa0d002ce75b592618c74171"
+   "size": 86771929,
+   "sha256": "01a2c05f415c240d27c4561af7a450662d541822e9c932d30ed815644fd25c1d"
   }
  }
 }
