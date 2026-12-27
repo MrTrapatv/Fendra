@@ -1,0 +1,66 @@
+{
+  "announceIn": "updates",
+  "welcomeIn": "welcome",
+  "greetIn": "general",
+  "roles": [
+    {
+      "name": "Moderator",
+      "color": 7335167,
+      "hoist": true,
+      "permissions": ["KICK_MEMBERS", "BAN_MEMBERS", "VIEW_AUDIT_LOG", "MANAGE_MESSAGES", "MANAGE_NICKNAMES", "MANAGE_THREADS", "MODERATE_MEMBERS", "PIN_MESSAGES"]
+    },
+    { "name": "Mapper", "color": 16738740, "hoist": true, "permissions": [] },
+    { "name": "Tester", "color": 16764006, "hoist": false, "permissions": [] }
+  ],
+  "categories": [
+    {
+      "name": "Fendra",
+      "channels": [
+        { "name": "welcome", "access": "read", "topic": "Start here · Inizia da qui" },
+        { "name": "updates", "access": "read", "topic": "Every new version of Fendra · Ogni nuova versione di Fendra" }
+      ]
+    },
+    {
+      "name": "Community",
+      "was": ["Text Channels", "Canali testuali"],
+      "channels": [
+        { "name": "general", "was": ["generale"], "topic": "Talk about Fendra, in English" },
+        { "name": "italiano", "topic": "Si parla di Fendra in italiano" },
+        { "name": "multiplayer", "topic": "Find players and share your room code · Trova giocatori e condividi il codice della stanza" },
+        { "name": "scores", "topic": "Your best results and replays · I tuoi risultati migliori e i replay" },
+        { "name": "maps", "topic": "Maps you made, and help with the editor · Le tue mappe, e aiuto con l'editor" }
+      ]
+    },
+    {
+      "name": "Feedback",
+      "channels": [
+        { "name": "bugs", "topic": "What happened, what you were doing, and your version of Fendra · Cosa è successo, cosa stavi facendo e la tua versione" },
+        { "name": "ideas", "topic": "What would you like to see in Fendra? · Cosa vorresti in Fendra?" }
+      ]
+    },
+    {
+      "name": "Voice",
+      "was": ["Voice Channels", "Canali vocali"],
+      "channels": [
+        { "name": "Lounge", "was": ["General", "Generale"], "voice": true },
+        { "name": "Match", "voice": true, "limit": 8 }
+      ]
+    },
+    {
+      "name": "Staff",
+      "access": "staff",
+      "channels": [
+        { "name": "staff", "access": "staff", "topic": "Only moderators can see this channel" }
+      ]
+    }
+  ],
+  "welcome": {
+    "title": "Welcome to Fendra",
+    "description": "**Slice the rhythm.** Fendra is a free rhythm game about cutting: you never click. Move your mouse or pen through each note, exactly on the beat.\n\n**Rules**\n1. Be kind. No insults, hate or harassment.\n2. No spam and no advertising.\n3. Nothing sexual, violent or illegal.\n4. Only share music and images you are allowed to share.\n5. No cheats. If you find a way to cheat, tell a moderator.\n\nNew versions are announced in {updates}. Found a problem? Write in {bugs}.\n\n──────────\n\n**Taglia il ritmo.** Fendra è un rhythm game gratuito in cui non si clicca mai: attraversi ogni nota con il mouse o la penna, esattamente a tempo.\n\n**Regole**\n1. Sii gentile. Niente insulti, odio o molestie.\n2. Niente spam e niente pubblicità.\n3. Niente contenuti sessuali, violenti o illegali.\n4. Condividi solo musica e immagini che puoi condividere.\n5. Niente trucchi. Se ne scopri uno, dillo a un moderatore.\n\nLe nuove versioni sono annunciate in {updates}. Hai trovato un problema? Scrivi in {bugs}. Per parlare in italiano c'è {italiano}.",
+    "links": {
+      "Play · Gioca": "https://fendra.it/",
+      "Trailer": "https://www.youtube.com/watch?v=v40OBuW_TaM",
+      "itch.io": "https://mrtrapa.itch.io/fendra"
+    }
+  }
+}
