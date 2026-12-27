@@ -1,8 +1,8 @@
 {
- "version": "0.15.7",
+ "version": "0.15.8",
  "notes": {
-  "it": "Nel menu c'è il conto alla rovescia per Fendra 1.0, che esce il 10 gennaio. In più: salvataggi più sicuri, trailer sistemato, aggiornamenti più grandi e altre correzioni.",
-  "en": "The menu now has a countdown to Fendra 1.0, out on January 10. Also: safer saves, a cleaner trailer, support for bigger updates and more fixes."
+  "it": "Nuovo ruolo Test Player, con l'etichetta accanto al nome nel profilo, in chat e in classifica. In più, l'accesso all'account è salvato in modo più sicuro.",
+  "en": "New Test Player role, with a tag next to the name on profiles, in chat and on the leaderboard. Also, your account sign-in is saved more safely."
  },
  "coming": {
   "version": "1.0",
@@ -11,8 +11,8 @@
  "files": {
   "Windows": {
    "path": "download/Fendra_Windows.zip",
-   "size": 86771256,
-   "sha256": "0f62fdc1732a13dd69255957729414e539587de1699783b818e3617f01b2e723"
+   "size": 86771623,
+   "sha256": "afcebd3776e5f1b5b0fac69be73f9845149397c7aa0d002ce75b592618c74171"
   }
  }
 }
