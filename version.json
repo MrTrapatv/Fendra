@@ -1,8 +1,8 @@
 {
- "version": "0.15.8_2",
+ "version": "0.15.9",
  "notes": {
-  "it": "La freccia di Windows non si vede più in partita e nel tutorial, il gioco si chiude del tutto quando esci e un avviso ti dice quando ricevi un messaggio privato.",
-  "en": "The Windows arrow no longer shows while you play or in the tutorial, the game closes completely when you quit, and a notice tells you when you get a private message."
+  "it": "Gradi più difficili, con due nuovi: Gran Maestro e Leggenda. Salvataggi, replay e stanze più sicuri. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Harder tiers, with two new ones: Grandmaster and Legend. Safer saves, replays and rooms. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_8_2_Windows.zip",
-   "size": 86777245,
-   "sha256": "37a03291c342af59d023c8db76b89ef66c4f4e19166ce840a3cd036ff9e5368d"
+   "path": "download/Fendra_0_15_9_Windows.zip",
+   "size": 86792913,
+   "sha256": "4892497f66496ef5e2a1c79f4a97606fc7c1f75691c1eada23b3f1b56eef8f84"
   }
  }
 }
