@@ -1,0 +1,37 @@
+name: Discord
+
+on:
+  push:
+    branches: [main]
+    paths: [version.json, .github/workflows/discord.yml]
+  # By hand: adds what is missing on the server, and announces the current version if it was not announced yet.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: discord
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            /version.json
+            /.github/
+          sparse-checkout-cone-mode: false
+      # The push that brings the bot also prepares the server. The following ones only announce.
+      - run: |
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE:.github/discord/bot.mjs"; then
+            node .github/discord/bot.mjs announce
+          else
+            node .github/discord/bot.mjs setup announce
+          fi
+        env:
+          BEFORE: ${{ github.event.before }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
