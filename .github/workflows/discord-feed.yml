@@ -1,4 +1,4 @@
-name: Discord videos
+name: Discord feed
 
 on:
   schedule:
@@ -6,37 +6,37 @@ on:
     - cron: '7,22,37,52 * * * *'
   push:
     branches: [main]
-    paths: [.github/workflows/discord-videos.yml]
+    paths: [.github/workflows/discord-feed.yml]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency: discord-videos
+concurrency: discord-feed
 
 jobs:
-  videos:
+  feed:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      VIDEOS_SEEN: ${{ github.workspace }}/seen.json
+      FEED_SEEN: ${{ github.workspace }}/seen.json
     steps:
       - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             /.github/
           sparse-checkout-cone-mode: false
-      # The videos already posted. A saved copy cannot be changed, so each new one has its own name.
+      # What was already posted. A saved copy cannot be changed, so each new one has its own name.
       - uses: actions/cache/restore@v6
         with:
           path: seen.json
-          key: discord-videos-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: discord-videos-
+          key: discord-feed-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: discord-feed-
       - id: post
         run: |
           before=$(cat seen.json 2>/dev/null || true)
           code=0
-          node .github/discord/bot.mjs videos || code=$?
+          node .github/discord/bot.mjs videos maps || code=$?
           if [ "$before" != "$(cat seen.json 2>/dev/null || true)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           exit $code
         env:
@@ -45,4 +45,4 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: seen.json
-          key: discord-videos-${{ github.run_id }}-${{ github.run_attempt }}
+          key: discord-feed-${{ github.run_id }}-${{ github.run_attempt }}

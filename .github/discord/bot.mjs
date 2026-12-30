@@ -2,7 +2,8 @@
 //   node bot.mjs setup      applies what changed in server.json since the file PLAN_BEFORE, or all of it
 //   node bot.mjs announce   announces the version in version.json, once
 //   node bot.mjs videos     posts the new videos of the YouTube channel, once each
-//   node bot.mjs setup announce   does both
+//   node bot.mjs maps       posts the community maps that became ranked, once each
+// More than one can be given: if one does not work, the others go on.
 // What server.json does not name is left alone, and so are the changes made by hand on Discord.
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -10,7 +11,7 @@ const API = process.env.DISCORD_API || 'https://discord.com/api/v10';
 const TOKEN = process.env.DISCORD_BOT_TOKEN?.trim();
 const GAME = 'https://github.com/MrTrapatv/fendra';
 const NEWS = 'https://fendra.it/news.html';
-const CYAN = 0x6fecff;
+const CYAN = 0x6fecff, PINK = 0xff6ab4;
 const TEXT = 0, VOICE = 2, CATEGORY = 4, MEMBER = 1, ROLE = 0;
 
 const BITS = {
@@ -272,13 +273,13 @@ async function announce() {
   say(`Fendra ${version}: ${result}.`);
 }
 
-// The latest videos of the YouTube channel, newest first. YouTube sometimes refuses for a moment.
-async function uploads() {
+// Reads an address that may refuse for a moment.
+async function read(url, headers) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const answer = await fetch(`${process.env.YOUTUBE || 'https://www.youtube.com'}/feeds/videos.xml?channel_id=${plan.videos.youtube}`, { signal: AbortSignal.timeout(20_000) });
-      if (!answer.ok) throw new Error(`YouTube answered ${answer.status}`);
-      return [...(await answer.text()).matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[^]*?<published>([^<]+)<\/published>/g)].map(([, id, date]) => ({ id, at: Date.parse(date) }));
+      const answer = await fetch(url, { headers, signal: AbortSignal.timeout(20_000) });
+      if (!answer.ok) throw new Error(`${new URL(url).host} answered ${answer.status}`);
+      return await answer.text();
     } catch (error) {
       if (attempt === 4) throw error;
       await new Promise(done => setTimeout(done, attempt * 5000));
@@ -286,59 +287,104 @@ async function uploads() {
   }
 }
 
-// Posts the new videos in the updates channel, each one once. The file VIDEOS_SEEN remembers them between one run and the next,
-// so a post deleted by hand does not come back.
-async function videos() {
-  const file = process.env.VIDEOS_SEEN;
-  const memory = file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { seen: [] };
+// Posts what is new in a list, each thing once. `list` gives [{ link, message }], oldest first.
+// The file FEED_SEEN remembers what was posted between one run and the next, so a post deleted by hand does not come back.
+async function feed(name, channelId, list) {
+  const file = process.env.FEED_SEEN;
+  const memory = file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const mine = memory[name] ??= { seen: [] };
   const remember = () => file && writeFileSync(file, JSON.stringify(memory));
-  let latest;
+  let all;
   try {
-    latest = await uploads();
+    all = await list();
   } catch (error) {
     // The next run is minutes away: it is a problem only when it lasts.
-    memory.failing ??= Date.now();
-    const long = Date.now() - memory.failing > 6 * 3600_000;
-    if (long) memory.failing = Date.now();
+    mine.failing ??= Date.now();
+    const long = Date.now() - mine.failing > 6 * 3600_000;
+    if (long) mine.failing = Date.now();
     remember();
-    if (long) throw new Error(`The videos could not be read for hours. ${error.message}`);
-    return say(`No answer about the videos, trying again at the next run. ${error.message}`);
+    if (long) throw new Error(`No answer about the ${name} for hours. ${error.message}`);
+    return say(`No answer about the ${name}, trying again at the next run. ${error.message}`);
   }
-  delete memory.failing;
-  const fresh = latest.filter(video => video.at >= Date.parse(plan.videos.since) && !memory.seen.includes(video.id)).reverse();
+  delete mine.failing;
+  const fresh = all.filter(({ link }) => !mine.seen.includes(link));
   if (fresh.length) {
     const guild = await findServer();
     const me = await discord('GET', '/users/@me');
-    const channel = locate(await discord('GET', `/guilds/${guild.id}/channels`), listed.find(c => c.id === 'updates'));
-    if (!channel) throw new Error('There is no updates channel.');
-    const posted = (await discord('GET', `/channels/${channel.id}/messages?limit=100`)).filter(m => m.author.id === me.id).map(m => m.content).join('\n');
-    for (const { id } of fresh) {
-      const link = `https://www.youtube.com/watch?v=${id}`;
-      // Discord turns the link into the player, with title and picture.
-      if (!posted.includes(link)) await discord('POST', `/channels/${channel.id}/messages`, { content: `**New video on YouTube**\n${link}`, allowed_mentions: { parse: [] } });
-      memory.seen.push(id);
+    const channel = locate(await discord('GET', `/guilds/${guild.id}/channels`), listed.find(c => c.id === channelId));
+    if (!channel) throw new Error(`There is no channel for the ${name}.`);
+    const recent = await discord('GET', `/channels/${channel.id}/messages?limit=100`);
+    const posted = recent.filter(m => m.author.id === me.id).map(m => [m.content, ...m.embeds.map(e => e.url)].join('\n')).join('\n');
+    for (const { link, message } of fresh) {
+      const old = posted.includes(link);
+      if (!old) await discord('POST', `/channels/${channel.id}/messages`, { ...message, allowed_mentions: { parse: [] } });
+      mine.seen.push(link);
       remember();
-      say(`Video ${posted.includes(link) ? 'already there' : 'sent'}: ${link}`);
+      say(`${old ? 'Already there' : 'Sent'}: ${link}`);
     }
   } else {
-    say('No new videos.');
+    say(`No new ${name}.`);
   }
   remember();
 }
 
-const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos })[name]);
+const videos = () => feed('videos', 'updates', async () => {
+  const text = await read(`${process.env.YOUTUBE || 'https://www.youtube.com'}/feeds/videos.xml?channel_id=${plan.videos.youtube}`);
+  return [...text.matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[^]*?<published>([^<]+)<\/published>/g)]
+    .filter(([, , date]) => Date.parse(date) >= Date.parse(plan.videos.since)).reverse()
+    .map(([, id]) => {
+      const link = `https://www.youtube.com/watch?v=${id}`;
+      // Discord turns the link into the player, with title and picture.
+      return { link, message: { content: `**New video on YouTube**\n${link}` } };
+    });
+});
+
+// What players wrote must stay plain text on Discord.
+const safe = (text, length) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, length).replace(/([\\*_~`|<>[\]()#@:-])/g, '\\$1');
+
+// The community maps that are ranked, whoever decided it: the admin, the moderators or the map of the month.
+// It is the same public list that the site reads.
+const maps = () => feed('ranked maps', 'ranked', async () => {
+  const query = 'select=id,title,artist,creator,bpm,duration,charts&status=eq.ranked&order=published_at.asc';
+  const text = await read(`${process.env.MAPS || plan.maps.service}/rest/v1/rated_maps?${query}`, { apikey: plan.maps.publicKey });
+  return JSON.parse(text).map(map => {
+    const link = `https://fendra.it/community.html#map-${map.id}`;
+    const seconds = Math.round(map.duration);
+    const charts = [...(map.charts ?? [])].sort((a, b) => a.stars - b.stars).slice(0, 10);
+    return {
+      link,
+      message: {
+        embeds: [{
+          title: safe(map.title, 100) || 'Untitled', url: link, color: PINK, image: { url: picture('ranked.jpg') },
+          description: [map.artist && `by **${safe(map.artist, 100)}**`, 'This map is now ranked: your results count for the leaderboard.'].filter(Boolean).join('\n\n'),
+          fields: [
+            { name: 'Mapper', value: safe(map.creator, 60) || '?', inline: true },
+            { name: 'BPM', value: String(Math.round(map.bpm * 100) / 100), inline: true },
+            { name: 'Length', value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, inline: true },
+            charts.length && { name: 'Difficulties', value: charts.map(c => `${safe(c.name, 40) || '?'} · ★ ${Number(c.stars).toFixed(2)}`).join('\n') },
+          ].filter(Boolean),
+        }],
+        components: buttons({ 'Open the map': link }),
+      },
+    };
+  });
+});
+
+const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos, maps })[name]);
 if (!jobs.length || jobs.includes(undefined)) {
-  console.error('Usage: node bot.mjs [setup] [announce] [videos]');
+  console.error('Usage: node bot.mjs [setup] [announce] [videos] [maps]');
   process.exitCode = 2;
 } else if (!TOKEN) {
   say('The bot is off: the secret DISCORD_BOT_TOKEN is missing.');
   // A new version must not look broken just because the bot is not in use yet.
   if (jobs.includes(setup)) process.exitCode = 1;
 } else {
-  try {
-    for (const job of jobs) await job();
-  } catch (error) {
-    say(`It did not work. ${error.message}`);
-    process.exitCode = 1;
+  for (const job of jobs) {
+    try {
+      await job();
+    } catch (error) {
+      say(`It did not work. ${error.message}`);
+      process.exitCode = 1;
+    }
   }
 }
