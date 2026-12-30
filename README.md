@@ -10,7 +10,7 @@
 >
 > **Made with the help of artificial intelligence.**
 
-**Slice the rhythm.** Fendra is a rhythm game about cutting: you never click. Move your mouse or pen through each note, from any direction, exactly on the beat.
+**Slice the rhythm.** Fendra is a rhythm game about cutting: you never click. Move your mouse or pen through each note, the way its arrow points, exactly on the beat.
 
 ![Fendra gameplay](images/gameplay.gif)
 
@@ -18,12 +18,17 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_1, free, about 92 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_2, free, about 92 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_2
+
+- **Direction counts:** cutting a note against its arrow is now a miss. Passing over it before the beat costs nothing, and slanted cuts are still fine. Old scores and replays do not change.
+- **Tutorial:** text and voice explain the new rule.
 
 ### What's new in 0.15.9_1
 
@@ -183,8 +188,8 @@ A white line moves towards each note. When it reaches the coloured bar, cut thro
 
 | Note | What to do |
 | --- | --- |
-| **Normal** | Cross it once, from any direction. The arrows suggest the smoothest way. |
-| **Double** | Two lines: cross it from either side, then come back. |
+| **Normal** | Cross it once, the way the arrow points. The wrong way is a miss. |
+| **Double** | Two lines: cross it the way the arrow points, then come back. |
 | **Stream** | A row of wide bars: cut the first one on the beat, then follow the bright line through all the others. |
 
 Misses cost life. Clean cuts restore it, and a high combo restores it faster. If you run out, you fail the song. Prefer to practise? Press **Practice** in the song list: choose a part, slow it down and repeat it. You can't fail there, and no score is saved.

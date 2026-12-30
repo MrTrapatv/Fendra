@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_1",
+ "version": "0.15.9_2",
  "notes": {
-  "it": "Il trailer nuovo di Fendra 1.0 si guarda dal menu, con schermate e sottotitoli nella tua lingua. C'è anche il pulsante per entrare nel server Discord. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "Watch the new Fendra 1.0 trailer from the menu, with screens and subtitles in your language. There is also a button to join our Discord server. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Conta il verso della freccia: al momento del taglio, una nota tagliata al contrario è un MISS. Passarci sopra prima non costa nulla. Tutorial aggiornato. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "The arrow's direction now counts: a note cut the wrong way, at the moment of the cut, is a MISS. Passing over it earlier costs nothing. The tutorial explains it. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_1_Windows.zip",
-   "size": 96174098,
-   "sha256": "fe500e8ecc2f9cc9d87b52a9055ce16c47cbcb0b9b76deb509dd4cd524db890d"
+   "path": "download/Fendra_0_15_9_2_Windows.zip",
+   "size": 96182101,
+   "sha256": "5112cd202787f67171adc0cee7f36df453a09f5dd58c8d5ff66bd181ae7bb7fb"
   }
  }
 }
