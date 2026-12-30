@@ -18,12 +18,16 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_9, free, about 95 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_10, free, about 95 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_10
+
+- **Same FP everywhere:** menu, profile, tier and leaderboard show the same number as soon as the server changes it, even while a result is still waiting to be sent.
 
 ### What's new in 0.15.9_9
 

@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_9",
+ "version": "0.15.9_10",
  "notes": {
-  "it": "Flow Points rifatti: precisione e MISS contano molto di più, le mod danno meno. I risultati restano, con gli FP ricalcolati. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "Flow Points reworked: accuracy and misses matter much more, mods give less. Your results stay, with their FP counted again. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Menu, profilo, grado e classifica mostrano sempre gli stessi FP. Dalla 0.15.9_9 i Flow Points sono rifatti: precisione e MISS contano molto di più, le mod danno meno. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Menu, profile, tier and leaderboard always show the same FP. Since 0.15.9_9 Flow Points are reworked: accuracy and misses matter much more, mods give less. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_9_Windows.zip",
-   "size": 99075812,
-   "sha256": "cfbc63b11fd84fbb9e52ee35702242a876b0b142b04f63985b6cbceca7f8ab51"
+   "path": "download/Fendra_0_15_9_10_Windows.zip",
+   "size": 99077404,
+   "sha256": "b90a53714db5d1c0e47da2aac7bba66a221296cf5f48c31777e4ecd46fb6d7a2"
   }
  }
 }
