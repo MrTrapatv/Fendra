@@ -18,12 +18,20 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_10, free, about 95 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_11, free, about 95 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_11
+
+- **Streams stay on the beat:** while you follow a stream inside its limit, its hits always sound in rhythm.
+- **Double notes:** the guide line always moves at the same speed.
+- **Editor:** lengths in 1/4, 1/6, 1/8 of a beat, shorter notes (1/4 at 191 BPM works) and free rotation with its own button.
+- **CTRL+O** opens the settings from the menu pages and brings you back. Scores, online or from this PC, show right in the song list.
+- Online maps show the background chosen by their creator.
 
 ### What's new in 0.15.9_10
 
