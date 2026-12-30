@@ -279,7 +279,8 @@
     }
   ],
   "retired": [
-    "🇮🇹・italiano"
+    "🇮🇹・italiano",
+    "📣・update"
   ],
   "emoji": {
     "👋": "welcome|benvenut|intro|presenta",
@@ -314,6 +315,6 @@
     "💬": "general|chat"
   },
   "renamed": {
-    "💬・filmati-e-highlights": "🎬・filmati-e-highlights"
+    "🎬・filmati-e-highlights": "🎬・clips-and-highlights"
   }
 }

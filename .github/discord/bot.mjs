@@ -200,13 +200,16 @@ async function setup() {
     say(`Channel renamed: ${better}`);
   }
 
-  // A channel that is no longer wanted is deleted only while nobody has written in it.
+  // A channel that is no longer wanted is deleted only if no person has written in it and Discord does not use it.
   for (const name of (plan.retired ?? []).filter(name => before && !before.retired?.includes(name))) {
     const old = channels.find(c => same(c, TEXT, [name]));
     if (!old) continue;
-    const used = (await discord('GET', `/channels/${old.id}/messages?limit=1`)).length;
-    if (!used) await discord('DELETE', `/channels/${old.id}`);
-    say(`Channel ${used ? 'kept, because it has messages' : 'deleted'}: ${name}`);
+    const messages = await discord('GET', `/channels/${old.id}/messages?limit=100`);
+    // Type 0 is a message, 19 a reply: the others are notices of Discord, such as who joined.
+    const written = messages.length === 100 || messages.some(m => !m.author.bot && [0, 19].includes(m.type));
+    const needed = [guild.system_channel_id, guild.rules_channel_id, guild.public_updates_channel_id].includes(old.id);
+    if (!written && !needed) await discord('DELETE', `/channels/${old.id}`);
+    say(`Channel ${written ? 'kept, because someone wrote in it' : needed ? 'kept, because Discord uses it' : 'deleted'}: ${name}`);
   }
 
   if (!before) {
