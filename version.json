@@ -1,18 +1,18 @@
 {
- "version": "0.15.7",
+ "version": "0.15.9",
  "notes": {
-  "it": "Nel menu c'è il conto alla rovescia per Fendra 1.0, che esce il 10 gennaio. In più: salvataggi più sicuri, trailer sistemato, aggiornamenti più grandi e altre correzioni.",
-  "en": "The menu now has a countdown to Fendra 1.0, out on January 10. Also: safer saves, a cleaner trailer, support for bigger updates and more fixes."
+  "it": "Gradi più difficili, con due nuovi: Gran Maestro e Leggenda. Salvataggi, replay e stanze più sicuri. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Harder tiers, with two new ones: Grandmaster and Legend. Safer saves, replays and rooms. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
-  "at": "2027-01-10T17:00:00Z"
+  "at": "2027-01-09T23:00:00Z"
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_Windows.zip",
-   "size": 86771256,
-   "sha256": "0f62fdc1732a13dd69255957729414e539587de1699783b818e3617f01b2e723"
+   "path": "download/Fendra_0_15_9_Windows.zip",
+   "size": 86792913,
+   "sha256": "4892497f66496ef5e2a1c79f4a97606fc7c1f75691c1eada23b3f1b56eef8f84"
   }
  }
 }

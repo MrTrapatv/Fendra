@@ -1,8 +1,8 @@
 # FENDRA
 
-<p align="center"><a href="https://fendra.it/#launch"><img src="images/fendra_1_0.jpg" alt="Fendra 1.0, out January 10, 2027" width="900"></a></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=sXUskJ9b2kQ"><img src="images/fendra_1_0.jpg" alt="Watch the Fendra 1.0 trailer, out January 10, 2027" width="900"></a></p>
 
-<p align="center"><b>Fendra 1.0 comes out on January 10, 2027, and it is no longer a demo.</b><br><a href="https://fendra.it/#launch">Watch the trailer and the countdown</a> · <a href="https://fendra.it/">fendra.it</a></p>
+<p align="center"><b>Fendra 1.0 comes out on January 10, 2027, and it is no longer a demo.</b><br><a href="https://www.youtube.com/watch?v=sXUskJ9b2kQ">▶ Watch the trailer on YouTube</a> · <a href="https://fendra.it/#launch">Countdown</a> · <a href="https://fendra.it/">fendra.it</a></p>
 
 ### [▶ Try Fendra in your browser](https://fendra.it/)
 
@@ -18,12 +18,50 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.7, free, about 83 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9, free, about 83 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9
+
+- **Fendra 1.0 on January 10:** everyone starts again from zero, because 0.15 is a demo and 1.0 is the full game, with remade maps. FP, tiers, leaderboards, goals and statistics are reset. You keep your account, friends, the maps you made, collections and settings. The menu shows the date and what changes.
+- **New tiers:** they are harder to reach, and there are two new ones, Grandmaster and Legend.
+
+| Tier | FP | Place on the leaderboard |
+|---|---|---|
+| Bronze | 0 | |
+| Silver | 300 | |
+| Gold | 1,000 | |
+| Platinum | 2,400 | |
+| Diamond | 4,400 | |
+| Master | 7,000 | top 10% |
+| Grandmaster | 10,000 | top 3% |
+| Legend | 10,000 | world top 10 |
+
+- **If your tier went down, it is not a bug:** your FP are the same. Percentages count players active in the last 3 months.
+- **Safer rooms, replays and language packs:** wrong or fake data is thrown away.
+- **Safer saves:** a damaged entry no longer takes the rest of your profile with it.
+- **Names:** nobody can sign up with a name almost identical to yours.
+- **Leaderboards:** banned players no longer hold map records, and map downloads can no longer be inflated.
+- **Song list:** with the chat open, Enter no longer starts a map.
+
+### What's new in 0.15.8_2
+
+- **Cursor:** the Windows arrow no longer shows while you play or in the tutorial.
+- **Closing the game** now ends it completely, so it does not stay open in Task Manager.
+- **Private messages:** a notice tells you when you get one. While you play a map, it waits until the end.
+
+### What's new in 0.15.8_1
+
+- **Friends:** names with a tag are no longer cut off.
+
+### What's new in 0.15.8
+
+- **Test Player:** a new role, shown as a tag next to the player's name on profiles, in chat and on the leaderboard.
+- **Account:** your sign-in is saved more safely when an antivirus is holding the file.
 
 ### What's new in 0.15.7
 
