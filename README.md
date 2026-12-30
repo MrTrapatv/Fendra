@@ -18,12 +18,18 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_4, free, about 92 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_5, free, about 92 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_5
+
+- **Double notes:** the second cut goes the opposite way to the first, as the arrow shows. Cutting twice in the same direction is a MISS. The tutorial says so too.
+- **Results:** the timing correction can no longer be applied twice after watching the replay.
+- **Skins:** a skin whose folder is in use keeps its name and colours when a rename fails.
 
 ### What's new in 0.15.9_4
 
@@ -203,7 +209,7 @@ A white line moves towards each note. When it reaches the coloured bar, cut thro
 | Note | What to do |
 | --- | --- |
 | **Normal** | Cross it once, the way the arrow points. The wrong way is a miss. |
-| **Double** | Two lines: cross it the way the arrow points, then come back. |
+| **Double** | Two lines: cross it the way the arrow points, then come back the opposite way. |
 | **Stream** | A row of wide bars: cut the first one on the beat, then follow the bright line through all the others. |
 
 Misses cost life. Clean cuts restore it, and a high combo restores it faster. If you run out, you fail the song. Prefer to practise? Press **Practice** in the song list: choose a part, slow it down and repeat it. You can't fail there, and no score is saved.
