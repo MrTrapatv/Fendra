@@ -95,6 +95,15 @@ async function post(channel, me, message) {
 
 const buttons = links => (links ? [{ type: 1, components: Object.entries(links).map(([label, url]) => ({ type: 2, style: 5, label, url })) }] : []);
 
+// For what the server can do without: a refusal must not stop the rest.
+async function attempt(otherwise, change) {
+  try {
+    await change();
+  } catch (error) {
+    say(`${otherwise} (${error.message.trim()})`);
+  }
+}
+
 // Brings the server to what server.json says. What server.json does not name is left alone.
 async function setup() {
   const guild = await findServer();
@@ -110,8 +119,11 @@ async function setup() {
     roles[id] = found ? await discord('PATCH', `/guilds/${guild.id}/roles/${found.id}`, settings) : await discord('POST', `/guilds/${guild.id}/roles`, settings);
     say(`Role ${found ? 'updated' : 'created'}: ${name}`);
   }
-  await discord('PATCH', `/guilds/${guild.id}/roles`, plan.roles.map(({ id }, i) => ({ id: roles[id].id, position: plan.roles.length - i })));
-  await discord('PUT', `/guilds/${guild.id}/members/${guild.owner_id}/roles/${roles[plan.ownerRole].id}`);
+  // Discord lets the bot arrange only what is below its own role, and only the owner can move that one up.
+  await attempt('Drag the Fendra role to the top in Server Settings > Roles, then run this again: the roles could not be put in order.',
+    () => discord('PATCH', `/guilds/${guild.id}/roles`, plan.roles.map(({ id }, i) => ({ id: roles[id].id, position: plan.roles.length - i }))));
+  await attempt(`Give the role ${roles[plan.ownerRole].name} to the owner by hand: the bot could not.`,
+    () => discord('PUT', `/guilds/${guild.id}/members/${guild.owner_id}/roles/${roles[plan.ownerRole].id}`));
 
   const channels = await discord('GET', `/guilds/${guild.id}/channels`);
   const fresh = !locate(channels, listed.find(c => c.id === 'staff'));
