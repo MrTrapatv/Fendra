@@ -1,66 +1,297 @@
 {
-  "announceIn": "updates",
-  "welcomeIn": "welcome",
-  "greetIn": "general",
   "roles": [
     {
+      "id": "founder",
+      "name": "Founder",
+      "color": 16764006,
+      "hoist": true,
+      "permissions": []
+    },
+    {
+      "id": "admin",
+      "name": "Admin",
+      "color": 16743001,
+      "hoist": true,
+      "permissions": [
+        "MANAGE_GUILD",
+        "MANAGE_CHANNELS",
+        "MANAGE_ROLES",
+        "MENTION_EVERYONE",
+        "VIEW_AUDIT_LOG",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MODERATE_MEMBERS",
+        "MANAGE_MESSAGES",
+        "MANAGE_THREADS",
+        "MANAGE_NICKNAMES",
+        "PIN_MESSAGES"
+      ]
+    },
+    {
+      "id": "moderator",
       "name": "Moderator",
       "color": 7335167,
       "hoist": true,
-      "permissions": ["KICK_MEMBERS", "BAN_MEMBERS", "VIEW_AUDIT_LOG", "MANAGE_MESSAGES", "MANAGE_NICKNAMES", "MANAGE_THREADS", "MODERATE_MEMBERS", "PIN_MESSAGES"]
+      "permissions": [
+        "VIEW_AUDIT_LOG",
+        "KICK_MEMBERS",
+        "BAN_MEMBERS",
+        "MODERATE_MEMBERS",
+        "MANAGE_MESSAGES",
+        "MANAGE_THREADS",
+        "MANAGE_NICKNAMES",
+        "PIN_MESSAGES"
+      ]
     },
-    { "name": "Mapper", "color": 16738740, "hoist": true, "permissions": [] },
-    { "name": "Tester", "color": 16764006, "hoist": false, "permissions": [] }
+    {
+      "id": "helper",
+      "name": "Helper",
+      "color": 8184715,
+      "hoist": true,
+      "permissions": [
+        "MODERATE_MEMBERS",
+        "MANAGE_THREADS"
+      ]
+    },
+    {
+      "id": "mapper",
+      "name": "Mapper",
+      "color": 16738996,
+      "hoist": true,
+      "permissions": []
+    },
+    {
+      "id": "tester",
+      "name": "Tester",
+      "color": 11832575,
+      "hoist": false,
+      "permissions": []
+    }
   ],
+  "ownerRole": "founder",
   "categories": [
     {
-      "name": "Fendra",
+      "name": "INFORMATION",
+      "was": [
+        "Fendra"
+      ],
       "channels": [
-        { "name": "welcome", "access": "read", "topic": "Start here · Inizia da qui" },
-        { "name": "updates", "access": "read", "topic": "Every new version of Fendra · Ogni nuova versione di Fendra" }
+        {
+          "id": "welcome",
+          "name": "👋・welcome",
+          "was": [
+            "welcome"
+          ],
+          "access": "read",
+          "topic": "Start here · Inizia da qui"
+        },
+        {
+          "id": "rules",
+          "name": "📜・rules",
+          "was": [
+            "rules"
+          ],
+          "access": "read",
+          "topic": "The rules of this server · Le regole del server"
+        },
+        {
+          "id": "updates",
+          "name": "📣・updates",
+          "was": [
+            "updates"
+          ],
+          "access": "read",
+          "topic": "Every new version of Fendra · Ogni nuova versione di Fendra"
+        }
       ]
     },
     {
-      "name": "Community",
-      "was": ["Text Channels", "Canali testuali"],
+      "name": "COMMUNITY",
+      "was": [
+        "Text Channels",
+        "Canali testuali"
+      ],
       "channels": [
-        { "name": "general", "was": ["generale"], "topic": "Talk about Fendra, in English" },
-        { "name": "italiano", "topic": "Si parla di Fendra in italiano" },
-        { "name": "multiplayer", "topic": "Find players and share your room code · Trova giocatori e condividi il codice della stanza" },
-        { "name": "scores", "topic": "Your best results and replays · I tuoi risultati migliori e i replay" },
-        { "name": "maps", "topic": "Maps you made, and help with the editor · Le tue mappe, e aiuto con l'editor" }
+        {
+          "id": "general",
+          "name": "💬・general",
+          "was": [
+            "general",
+            "generale"
+          ],
+          "topic": "Talk about Fendra, in English"
+        },
+        {
+          "id": "italiano",
+          "name": "🇮🇹・italiano",
+          "was": [
+            "italiano"
+          ],
+          "topic": "Si parla di Fendra in italiano"
+        },
+        {
+          "id": "multiplayer",
+          "name": "🎮・multiplayer",
+          "was": [
+            "multiplayer"
+          ],
+          "topic": "Find players and share your room code · Trova giocatori e condividi il codice della stanza"
+        },
+        {
+          "id": "scores",
+          "name": "🏆・scores",
+          "was": [
+            "scores"
+          ],
+          "topic": "Your best results and replays · I tuoi risultati migliori e i replay"
+        },
+        {
+          "id": "maps",
+          "name": "🎼・maps",
+          "was": [
+            "maps"
+          ],
+          "pinners": [
+            "mapper"
+          ],
+          "topic": "Maps you made, and help with the editor · Le tue mappe, e aiuto con l'editor"
+        }
       ]
     },
     {
-      "name": "Feedback",
+      "name": "SUPPORT",
+      "was": [
+        "Feedback"
+      ],
       "channels": [
-        { "name": "bugs", "topic": "What happened, what you were doing, and your version of Fendra · Cosa è successo, cosa stavi facendo e la tua versione" },
-        { "name": "ideas", "topic": "What would you like to see in Fendra? · Cosa vorresti in Fendra?" }
+        {
+          "id": "bugs",
+          "name": "🐞・bugs",
+          "was": [
+            "bugs"
+          ],
+          "slow": 10,
+          "topic": "What happened, what you were doing, and your version of Fendra · Cosa è successo, cosa stavi facendo e la tua versione"
+        },
+        {
+          "id": "ideas",
+          "name": "💡・ideas",
+          "was": [
+            "ideas"
+          ],
+          "slow": 10,
+          "topic": "What would you like to see in Fendra? · Cosa vorresti in Fendra?"
+        }
       ]
     },
     {
-      "name": "Voice",
-      "was": ["Voice Channels", "Canali vocali"],
+      "name": "VOICE",
+      "was": [
+        "Voice Channels",
+        "Canali vocali"
+      ],
       "channels": [
-        { "name": "Lounge", "was": ["General", "Generale"], "voice": true },
-        { "name": "Match", "voice": true, "limit": 8 }
+        {
+          "id": "lounge",
+          "name": "🎧・Lounge",
+          "was": [
+            "Lounge",
+            "General",
+            "Generale"
+          ],
+          "voice": true
+        },
+        {
+          "id": "match",
+          "name": "🎯・Match",
+          "was": [
+            "Match"
+          ],
+          "voice": true,
+          "limit": 8
+        }
       ]
     },
     {
-      "name": "Staff",
-      "access": "staff",
+      "name": "TEAM",
+      "was": [
+        "Staff"
+      ],
+      "visibleTo": [
+        "admin",
+        "moderator",
+        "helper",
+        "tester"
+      ],
       "channels": [
-        { "name": "staff", "access": "staff", "topic": "Only moderators can see this channel" }
+        {
+          "id": "staff",
+          "name": "🔒・staff",
+          "was": [
+            "staff"
+          ],
+          "visibleTo": [
+            "admin",
+            "moderator",
+            "helper"
+          ],
+          "topic": "Only the staff can see this channel · Solo lo staff vede questo canale"
+        },
+        {
+          "id": "testing",
+          "name": "🧪・testing",
+          "was": [
+            "testing"
+          ],
+          "visibleTo": [
+            "admin",
+            "moderator",
+            "helper",
+            "tester"
+          ],
+          "topic": "For testers and staff · Per tester e staff"
+        }
       ]
     }
   ],
-  "welcome": {
-    "title": "Welcome to Fendra",
-    "description": "**Slice the rhythm.** Fendra is a free rhythm game about cutting: you never click. Move your mouse or pen through each note, exactly on the beat.\n\n**Rules**\n1. Be kind. No insults, hate or harassment.\n2. No spam and no advertising.\n3. Nothing sexual, violent or illegal.\n4. Only share music and images you are allowed to share.\n5. No cheats. If you find a way to cheat, tell a moderator.\n\nNew versions are announced in {updates}. Found a problem? Write in {bugs}.\n\n──────────\n\n**Taglia il ritmo.** Fendra è un rhythm game gratuito in cui non si clicca mai: attraversi ogni nota con il mouse o la penna, esattamente a tempo.\n\n**Regole**\n1. Sii gentile. Niente insulti, odio o molestie.\n2. Niente spam e niente pubblicità.\n3. Niente contenuti sessuali, violenti o illegali.\n4. Condividi solo musica e immagini che puoi condividere.\n5. Niente trucchi. Se ne scopri uno, dillo a un moderatore.\n\nLe nuove versioni sono annunciate in {updates}. Hai trovato un problema? Scrivi in {bugs}. Per parlare in italiano c'è {italiano}.",
-    "links": {
-      "Play · Gioca": "https://fendra.it/",
-      "Trailer": "https://www.youtube.com/watch?v=v40OBuW_TaM",
-      "itch.io": "https://mrtrapa.itch.io/fendra"
+  "messages": [
+    {
+      "channel": "welcome",
+      "embeds": [
+        {
+          "image": "welcome.jpg"
+        },
+        {
+          "title": "Welcome to Fendra",
+          "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  Follow every new version\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
+        },
+        {
+          "title": "Benvenuto su Fendra",
+          "description": "**Taglia il ritmo.** Fendra è un rhythm game gratuito per Windows in cui non si clicca mai: attraversi ogni nota con il mouse o la penna, esattamente a tempo.\n\n**Inizia da qui**\n{rules}  Leggi le regole\n{updates}  Segui ogni nuova versione\n{italiano}  Parla in italiano\n{multiplayer}  Trova qualcuno con cui giocare\n{maps}  Condividi le tue mappe\n{bugs}  Segnala un problema\n{ideas}  Proponi un'idea"
+        }
+      ],
+      "links": {
+        "Fendra 1.0 trailer": "https://www.youtube.com/watch?v=sXUskJ9b2kQ",
+        "Website · Sito": "https://fendra.it/",
+        "itch.io": "https://mrtrapa.itch.io/fendra",
+        "YouTube": "https://www.youtube.com/@MrTrapaTV"
+      }
+    },
+    {
+      "channel": "rules",
+      "embeds": [
+        {
+          "image": "rules.jpg"
+        },
+        {
+          "title": "Server rules",
+          "description": "**1 · Respect everyone**\nNo insults, hate or harassment, in chat or in voice.\n\n**2 · No spam**\nNo advertising, invites to other servers or repeated messages.\n\n**3 · Keep it clean**\nNothing sexual, violent or illegal.\n\n**4 · Share what you may share**\nOnly post music, images and maps you have the right to share.\n\n**5 · Play fair**\nNo cheats. If you find a way to cheat, tell the staff privately.\n\n**6 · Use the right channel**\nIt helps everyone find things.\n\nThe staff may remove messages, time out or ban. The [Discord Terms](https://discord.com/terms) apply here too."
+        },
+        {
+          "title": "Regole del server",
+          "description": "**1 · Rispetta tutti**\nNiente insulti, odio o molestie, in chat e in vocale.\n\n**2 · Niente spam**\nNiente pubblicità, inviti ad altri server o messaggi ripetuti.\n\n**3 · Contenuti puliti**\nNiente di sessuale, violento o illegale.\n\n**4 · Condividi solo ciò che puoi**\nPubblica solo musica, immagini e mappe che hai il diritto di condividere.\n\n**5 · Gioca pulito**\nNiente trucchi. Se ne scopri uno, dillo allo staff in privato.\n\n**6 · Usa il canale giusto**\nCosì tutti trovano quello che cercano.\n\nLo staff può rimuovere messaggi, silenziare o bandire. Valgono anche i [Termini di Discord](https://discord.com/terms)."
+        }
+      ]
     }
-  }
+  ]
 }
