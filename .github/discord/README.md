@@ -5,7 +5,7 @@
 - **setup**, when `server.json` changes on `main`: applies to the server only what changed in the file: roles, permissions, channels and messages. Whatever is deleted, renamed or changed by hand on Discord stays that way. To rename a channel, keep its `id` and add its old name to `was`. `renamed` gives a new name to a channel made by hand. A channel listed in `retired` is deleted if no person has written in it.
 - When the `emoji` list in `server.json` changes, every channel without an emoji at the start of its name gets one, chosen by the words in the name.
 - **announce**, when `version.json` changes on `main`: posts the new version in #updates. Each version is announced once. If its notes change, the message is corrected.
-- **videos** and **maps**, every 15 minutes (`.github/workflows/discord-feed.yml`). GitHub may start them late, and pauses them after 60 days without any change to the repository.
+- **videos** and **maps**, every 15 minutes (`.github/workflows/discord-feed.yml`). Each run starts the next one after the wait timer of the environment `discord-feed` (15 minutes, in the settings of the repository), because GitHub starts scheduled runs late or not at all. To stop them, disable the workflow in the Actions tab.
   - **videos** posts in #updates every new video of the YouTube channel in `videos`, published after `since`.
   - **maps** posts in #ranked-maps every community map that becomes ranked, once, from the same public list that the site reads. The max FP of each difficulty use `flowPoints`: change it when the game changes how it counts them.
 
