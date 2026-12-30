@@ -5,6 +5,7 @@
 //   node bot.mjs maps       posts the community maps that became ranked, once each
 // More than one can be given: if one does not work, the others go on.
 // What server.json does not name is left alone, and so are the changes made by hand on Discord.
+import { createHash } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10';
@@ -289,6 +290,7 @@ async function read(url, headers) {
 
 // Posts what is new in a list, each thing once. `list` gives [{ link, message }], oldest first.
 // The file FEED_SEEN remembers what was posted between one run and the next, so a post deleted by hand does not come back.
+// A post whose text would be different today, as when the game counts FP in a new way, is corrected in place.
 async function feed(name, channelId, list) {
   const file = process.env.FEED_SEEN;
   const memory = file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
@@ -307,20 +309,33 @@ async function feed(name, channelId, list) {
     return say(`No answer about the ${name}, trying again at the next run. ${error.message}`);
   }
   delete mine.failing;
-  const fresh = all.filter(({ link }) => !mine.seen.includes(link));
-  if (fresh.length) {
+  const shown = mine.shown ??= {};
+  const look = ({ message }) => message.embeds && createHash('sha256').update(face(message.embeds)).digest('hex').slice(0, 16);
+  const changes = all.filter(item => !mine.seen.includes(item.link) || shown[item.link] !== look(item));
+  if (changes.length) {
     const guild = await findServer();
     const me = await discord('GET', '/users/@me');
     const channel = locate(await discord('GET', `/guilds/${guild.id}/channels`), listed.find(c => c.id === channelId));
     if (!channel) throw new Error(`There is no channel for the ${name}.`);
     const recent = await discord('GET', `/channels/${channel.id}/messages?limit=100`);
-    const posted = recent.filter(m => m.author.id === me.id).map(m => [m.content, ...m.embeds.map(e => e.url)].join('\n')).join('\n');
-    for (const { link, message } of fresh) {
-      const old = posted.includes(link);
-      if (!old) await discord('POST', `/channels/${channel.id}/messages`, { ...message, allowed_mentions: { parse: [] } });
-      mine.seen.push(link);
+    for (const item of changes) {
+      const { link, message } = item;
+      const old = recent.find(m => m.author.id === me.id && (m.content?.includes(link) || m.embeds.some(e => e.url === link)));
+      const full = { ...message, allowed_mentions: { parse: [] } };
+      let result = 'Already there';
+      if (old && message.embeds && face(old.embeds) !== face(message.embeds)) {
+        await discord('PATCH', `/channels/${channel.id}/messages/${old.id}`, full);
+        result = 'Corrected';
+      } else if (!old && mine.seen.includes(link)) {
+        result = 'No longer there';
+      } else if (!old) {
+        await discord('POST', `/channels/${channel.id}/messages`, full);
+        result = 'Sent';
+      }
+      if (!mine.seen.includes(link)) mine.seen.push(link);
+      shown[link] = look(item);
       remember();
-      say(`${old ? 'Already there' : 'Sent'}: ${link}`);
+      say(`${result}: ${link}`);
     }
   } else {
     say(`No new ${name}.`);
@@ -344,10 +359,11 @@ const safe = (text, length) => String(text ?? '').replace(/\s+/g, ' ').trim().sl
 
 // The most Flow Points a difficulty gives: every cut perfect, no mods. The numbers in the plan are those of the game online now.
 // A double or a stream counts as two cuts, and below 60 cuts a map is worth less.
-function flowPoints({ stars, normal, double, stream }) {
+function flowPoints({ stars, normal, double, stream }, id) {
   const cuts = normal + 2 * (double + stream);
   // In 0.15 the stars of the public list are on the old scale, FP count them on the one of 1.0. With the maps of 1.0, "rescale" goes to false.
-  const star = plan.flowPoints.rescale ? stars / (1 + stars / 10) ** 0.7 : stars;
+  // "scaled" has the ids of the maps whose public stars are already on the new scale.
+  const star = plan.flowPoints.rescale && !plan.flowPoints.scaled?.includes(id) ? stars / (1 + stars / 10) ** 0.7 : stars;
   return Math.round(plan.flowPoints.factor * star ** plan.flowPoints.power * Math.min(1, cuts / 60));
 }
 
@@ -370,7 +386,7 @@ const maps = () => feed('ranked maps', 'ranked', async () => {
             { name: 'Mapper', value: safe(map.creator, 60) || '?', inline: true },
             { name: 'BPM', value: String(Math.round(map.bpm * 100) / 100), inline: true },
             { name: 'Length', value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, inline: true },
-            charts.length && { name: 'Difficulties and max FP', value: charts.map(c => `${safe(c.name, 40) || '?'} · ★ ${Number(c.stars).toFixed(2)} · **${flowPoints(c)} FP**`).join('\n') },
+            charts.length && { name: 'Difficulties and max FP', value: charts.map(c => `${safe(c.name, 40) || '?'} · ★ ${Number(c.stars).toFixed(2)} · **${flowPoints(c, map.id)} FP**`).join('\n') },
           ].filter(Boolean),
         }],
         components: buttons({ 'Open the map': link }),
