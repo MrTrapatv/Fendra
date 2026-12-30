@@ -105,6 +105,25 @@ async function attempt(otherwise, change) {
   }
 }
 
+// Gives an emoji to the channels whose name starts without one, also those made by hand. Only the name changes.
+async function decorate(guild) {
+  const view = bits(['VIEW_CHANNEL']);
+  for (const channel of await discord('GET', `/guilds/${guild.id}/channels`)) {
+    if (channel.type === CATEGORY || /^(\p{Extended_Pictographic}|\p{Regional_Indicator}|[#*0-9]\uFE0F?\u20E3)/u.test(channel.name)) continue;
+    const planned = listed.find(wanted => locate([channel], wanted));
+    const guess = Object.entries(plan.emoji).find(([, words]) => new RegExp(words, 'i').test(channel.name));
+    const emoji = planned?.name.split('・')[0] ?? guess?.[0] ?? (channel.type === VOICE ? '🎧' : '💬');
+    const name = `${emoji}・${channel.name.replace(/^[\s・|│┃·-]+/u, '')}`;
+    // This log is public: the name of a hidden channel stays out of it.
+    const hidden = channel.permission_overwrites?.some(o => o.id === guild.id && BigInt(o.deny ?? 0) & view);
+    const label = hidden ? 'a private channel' : name;
+    await attempt(`No emoji for ${label}: the bot cannot rename it.`, async () => {
+      await discord('PATCH', `/channels/${channel.id}`, { name });
+      say(`Emoji added: ${label}`);
+    });
+  }
+}
+
 // The settings that are not the same in the plan of before. Without one, all of them.
 const changed = (now, old) => Object.fromEntries(Object.entries(now).filter(([key, value]) => !old || JSON.stringify(value) !== JSON.stringify(old[key])));
 // Whether the things that both plans have are in a different order.
@@ -170,6 +189,8 @@ async function setup() {
     }
   }
   if (!before || reordered(listed.map(c => c.id), listedBefore.map(c => c.id))) await discord('PATCH', `/guilds/${guild.id}/channels`, order);
+
+  if (JSON.stringify(before?.emoji) !== JSON.stringify(plan.emoji)) await decorate(guild);
 
   // A channel that is no longer wanted is deleted only while nobody has written in it.
   for (const name of (plan.retired ?? []).filter(name => before && !before.retired?.includes(name))) {
