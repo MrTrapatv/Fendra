@@ -3,7 +3,7 @@ name: Discord
 on:
   push:
     branches: [main]
-    paths: [version.json, .github/discord/server.json]
+    paths: [version.json, .github/discord/**]
   # By hand: brings the server to what server.json says, and announces the current version if it was not announced yet.
   workflow_dispatch:
 
@@ -25,9 +25,9 @@ jobs:
             /version.json
             /.github/
           sparse-checkout-cone-mode: false
-      # A new version is only announced. The server is touched when its plan changes.
+      # A new version is only announced. The server is touched when the bot or its plan changes.
       - run: |
-          if [ -n "$BEFORE" ] && git diff --quiet "$BEFORE" HEAD -- .github/discord/server.json; then
+          if [ -n "$BEFORE" ] && git diff --quiet "$BEFORE" HEAD -- .github/discord; then
             node .github/discord/bot.mjs announce
           else
             node .github/discord/bot.mjs setup announce
