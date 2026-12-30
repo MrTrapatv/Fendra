@@ -346,7 +346,9 @@ const safe = (text, length) => String(text ?? '').replace(/\s+/g, ' ').trim().sl
 // A double or a stream counts as two cuts, and below 60 cuts a map is worth less.
 function flowPoints({ stars, normal, double, stream }) {
   const cuts = normal + 2 * (double + stream);
-  return Math.round(plan.flowPoints.factor * stars ** plan.flowPoints.power * Math.min(1, cuts / 60));
+  // In 0.15 the stars of the public list are on the old scale, FP count them on the one of 1.0. With the maps of 1.0, "rescale" goes to false.
+  const star = plan.flowPoints.rescale ? stars / (1 + stars / 10) ** 0.7 : stars;
+  return Math.round(plan.flowPoints.factor * star ** plan.flowPoints.power * Math.min(1, cuts / 60));
 }
 
 // The community maps that are ranked, whoever decided it: the admin, the moderators or the map of the month.
