@@ -2,7 +2,7 @@
 
 `bot.mjs` is the Fendra bot. It has no server of its own: GitHub Actions runs it (`.github/workflows/discord.yml`).
 
-- **setup**, the first time and whenever the workflow is started by hand from the Actions tab: creates the roles, channels and welcome message described in `server.json`. It can be repeated: it adds what is missing and deletes nothing.
+- **setup**, when `server.json` changes on `main` or the workflow is started by hand: brings roles, permissions, channels and messages to what `server.json` says. It deletes nothing and leaves alone what the file does not name. Changes made on Discord to something in the file are undone the next time it runs, so edit the file. To rename a channel, add its old name to `was`.
 - **announce**, when `version.json` changes on `main`: posts the new version in #updates, in English and Italian. Each version is announced once. If its notes change, the message is corrected.
 
 The bot always looks offline on Discord, because it only connects when it has something to do.
