@@ -18,12 +18,17 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_11, free, about 95 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_12, free, about 95 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_12
+
+- **No Rank:** below 100 FP there is no tier yet. Bronze now starts at 100 FP, the other tiers stay the same.
+- **Champion:** a new tier for one player only, the world number 1 with at least 20,000 FP.
 
 ### What's new in 0.15.9_11
 
@@ -91,11 +96,12 @@ Demo version 0.15.9_11, free, about 95 MB. For Windows 10 or 11, 64 bit.
 ### What's new in 0.15.9
 
 - **Fendra 1.0 on January 10:** everyone starts again from zero, because 0.15 is a demo and 1.0 is the full game, with remade maps. FP, tiers, leaderboards, goals and statistics are reset. You keep your account, friends, the maps you made, collections and settings. The menu shows the date and what changes.
-- **New tiers:** they are harder to reach, and there are two new ones, Grandmaster and Legend.
+- **New tiers:** they are harder to reach, and there are two new ones, Grandmaster and Legend. The table below is up to date with 0.15.9_12.
 
 | Tier | FP | Place on the leaderboard |
 |---|---|---|
-| Bronze | 0 | |
+| No Rank | 0 | |
+| Bronze | 100 | |
 | Silver | 300 | |
 | Gold | 1,000 | |
 | Platinum | 2,400 | |
@@ -103,6 +109,7 @@ Demo version 0.15.9_11, free, about 95 MB. For Windows 10 or 11, 64 bit.
 | Master | 7,000 | top 10% |
 | Grandmaster | 10,000 | top 3% |
 | Legend | 10,000 | world top 10 |
+| Champion | 20,000 | world number 1 |
 
 - **If your tier went down, it is not a bug:** your FP are the same. Percentages count players active in the last 3 months.
 - **Safer rooms, replays and language packs:** wrong or fake data is thrown away.

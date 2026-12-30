@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_11",
+ "version": "0.15.9_12",
  "notes": {
-  "it": "Gli stream restano a ritmo mentre li segui e la linea delle doppie va sempre alla stessa velocità. Editor: durate in 1/4, 1/6, 1/8 di battito, note più corte e rotazione libera. CTRL+O apre le impostazioni, i punteggi si vedono già in Gioca e le mappe online mostrano il loro sfondo. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "Streams stay on the beat while you follow them, and the line of double notes always moves at the same speed. Editor: lengths in 1/4, 1/6, 1/8 of a beat, shorter notes and free rotation. CTRL+O opens the settings, scores show right in Play, and online maps show their background. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Due gradi nuovi: No Rank sotto 100 FP, poi Bronzo da 100, e Campione per il primo al mondo con almeno 20.000 FP. Gli altri gradi non cambiano. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Two new tiers: No Rank below 100 FP, then Bronze from 100, and Champion for the world number 1 with at least 20,000 FP. The other tiers stay the same. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_11_Windows.zip",
-   "size": 99095183,
-   "sha256": "644ca9386e3546eb40b75a0e31afa5eb199ec5e2dea42dda5b24ea85541c8c37"
+   "path": "download/Fendra_0_15_9_12_Windows.zip",
+   "size": 99098010,
+   "sha256": "4885de0e246f967adc9dd6cd40dca7bea7ca2024d66e1fd1f760a22aa6f7c088"
   }
  }
 }
