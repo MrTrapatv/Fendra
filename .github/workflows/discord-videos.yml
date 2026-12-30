@@ -1,0 +1,48 @@
+name: Discord videos
+
+on:
+  schedule:
+    # Every 15 minutes, away from the start of the hour, when GitHub is busiest.
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths: [.github/workflows/discord-videos.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: discord-videos
+
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      VIDEOS_SEEN: ${{ github.workspace }}/seen.json
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            /.github/
+          sparse-checkout-cone-mode: false
+      # The videos already posted. A saved copy cannot be changed, so each new one has its own name.
+      - uses: actions/cache/restore@v6
+        with:
+          path: seen.json
+          key: discord-videos-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: discord-videos-
+      - id: post
+        run: |
+          before=$(cat seen.json 2>/dev/null || true)
+          code=0
+          node .github/discord/bot.mjs videos || code=$?
+          if [ "$before" != "$(cat seen.json 2>/dev/null || true)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+          exit $code
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+      - if: always() && steps.post.outputs.changed == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: seen.json
+          key: discord-videos-${{ github.run_id }}-${{ github.run_attempt }}

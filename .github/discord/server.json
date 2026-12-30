@@ -101,7 +101,7 @@
             "updates"
           ],
           "access": "read",
-          "topic": "Every new version of Fendra"
+          "topic": "New versions of Fendra and new videos"
         }
       ]
     },
@@ -255,7 +255,7 @@
         },
         {
           "title": "Welcome to Fendra",
-          "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  Follow every new version\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
+          "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  New versions and videos\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
         }
       ],
       "links": {
@@ -316,5 +316,9 @@
   },
   "renamed": {
     "🎬・filmati-e-highlights": "🎬・clips-and-highlights"
+  },
+  "videos": {
+    "youtube": "UCQk4noLtrUfSZrsY8CYIe8Q",
+    "since": "2026-12-30T00:00:00Z"
   }
 }
