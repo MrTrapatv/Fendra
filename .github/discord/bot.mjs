@@ -226,7 +226,7 @@ async function setup() {
   }
 
   for (const message of plan.messages) {
-    const { channel, embeds, links } = message;
+    const { channel, embeds, links, pin } = message;
     if (!ids[channel] || before?.messages.some(m => JSON.stringify(m) === JSON.stringify(message))) continue;
     const filled = embeds.map(({ title, description, image: name }) => ({
       title, color: CYAN, image: name && { url: picture(name) },
@@ -235,6 +235,14 @@ async function setup() {
         .replace(/\{(\w+)\}/g, (_, id) => `<#${ids[id]}>`),
     }));
     say(`Message in ${channel}: ${await post({ id: ids[channel] }, me, { embeds: filled, components: buttons(links) })}.`);
+    if (!pin) continue;
+    const { title } = embeds.find(e => e.title);
+    const sent = (await discord('GET', `/channels/${ids[channel]}/messages?limit=100`)).find(m => m.author.id === me.id && m.embeds.some(e => e.title === title));
+    if (!sent || sent.pinned) continue;
+    await attempt(`Pin the message in ${channel} by hand: the bot could not.`, async () => {
+      await discord('PUT', `/channels/${ids[channel]}/messages/pins/${sent.id}`);
+      say(`Message in ${channel}: pinned.`);
+    });
   }
   // No invite here: this log is public.
   say('The server is ready.');
