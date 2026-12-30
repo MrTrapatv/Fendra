@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_7",
+ "version": "0.15.9_8",
  "notes": {
-  "it": "Il trailer non trema più durante gli zoom e quando compaiono le scritte. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "The trailer no longer shakes during zooms or when text appears. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Sfondi delle mappe: nell'editor puoi mettere un'immagine o un video dietro le note, e vedi quelli degli altri. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Map backgrounds: in the editor you can put an image or a video behind the notes, and you see other players' ones. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_7_Windows.zip",
-   "size": 96201704,
-   "sha256": "084321d3332927af52543ce4362e0660f8612a7f46b61ba1c5a280bb03c67307"
+   "path": "download/Fendra_0_15_9_8_Windows.zip",
+   "size": 99073583,
+   "sha256": "7c718cdd87f8694077e0420c1a6f9a5255dd483367f339fa4ab3ad9bbf645f59"
   }
  }
 }
