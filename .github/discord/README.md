@@ -7,7 +7,7 @@
 - **announce**, when `version.json` changes on `main`: posts the new version in #updates. Each version is announced once. If its notes change, the message is corrected.
 - **videos** and **maps**, every 15 minutes (`.github/workflows/discord-feed.yml`). GitHub may start them late, and pauses them after 60 days without any change to the repository.
   - **videos** posts in #updates every new video of the YouTube channel in `videos`, published after `since`.
-  - **maps** posts in #ranked-maps every community map that becomes ranked, once, from the same public list that the site reads.
+  - **maps** posts in #ranked-maps every community map that becomes ranked, once, from the same public list that the site reads. The max FP of each difficulty use `flowPoints`: change it when the game changes how it counts them.
 
 The bot always looks offline on Discord, because it only connects when it has something to do.
 

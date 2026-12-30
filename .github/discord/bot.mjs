@@ -342,6 +342,13 @@ const videos = () => feed('videos', 'updates', async () => {
 // What players wrote must stay plain text on Discord.
 const safe = (text, length) => String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, length).replace(/([\\*_~`|<>[\]()#@:-])/g, '\\$1');
 
+// The most Flow Points a difficulty gives: every cut perfect, no mods. The numbers in the plan are those of the game online now.
+// A double or a stream counts as two cuts, and below 60 cuts a map is worth less.
+function flowPoints({ stars, normal, double, stream }) {
+  const cuts = normal + 2 * (double + stream);
+  return Math.round(plan.flowPoints.factor * stars ** plan.flowPoints.power * Math.min(1, cuts / 60));
+}
+
 // The community maps that are ranked, whoever decided it: the admin, the moderators or the map of the month.
 // It is the same public list that the site reads.
 const maps = () => feed('ranked maps', 'ranked', async () => {
@@ -361,7 +368,7 @@ const maps = () => feed('ranked maps', 'ranked', async () => {
             { name: 'Mapper', value: safe(map.creator, 60) || '?', inline: true },
             { name: 'BPM', value: String(Math.round(map.bpm * 100) / 100), inline: true },
             { name: 'Length', value: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`, inline: true },
-            charts.length && { name: 'Difficulties', value: charts.map(c => `${safe(c.name, 40) || '?'} · ★ ${Number(c.stars).toFixed(2)}`).join('\n') },
+            charts.length && { name: 'Difficulties and max FP', value: charts.map(c => `${safe(c.name, 40) || '?'} · ★ ${Number(c.stars).toFixed(2)} · **${flowPoints(c)} FP**`).join('\n') },
           ].filter(Boolean),
         }],
         components: buttons({ 'Open the map': link }),
