@@ -4,8 +4,13 @@ on:
   push:
     branches: [main]
     paths: [version.json, .github/discord/**]
-  # By hand: brings the server to what server.json says, and announces the current version if it was not announced yet.
+  # By hand: announces the current version if it was not announced yet.
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: Also bring back everything in server.json, undoing the changes made by hand on Discord
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,13 +30,18 @@ jobs:
             /version.json
             /.github/
           sparse-checkout-cone-mode: false
-      # A new version is only announced. The server is touched when the bot or its plan changes.
+      # Only what changed in the plan since the previous push reaches the server.
       - run: |
-          if [ -n "$BEFORE" ] && git diff --quiet "$BEFORE" HEAD -- .github/discord; then
-            node .github/discord/bot.mjs announce
-          else
+          if [ "$REBUILD" = true ]; then
             node .github/discord/bot.mjs setup announce
+          elif [ -n "$BEFORE" ] && git show "$BEFORE:.github/discord/server.json" > "$PLAN_BEFORE"; then
+            node .github/discord/bot.mjs setup announce
+          else
+            rm -f "$PLAN_BEFORE"
+            node .github/discord/bot.mjs announce
           fi
         env:
+          REBUILD: ${{ inputs.rebuild }}
           BEFORE: ${{ github.event.before }}
+          PLAN_BEFORE: ${{ runner.temp }}/before.json
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}

@@ -1,9 +1,9 @@
 // The Fendra bot for Discord. It runs on GitHub Actions, only when there is something to do:
-//   node bot.mjs setup      brings roles, channels and messages to what server.json says
+//   node bot.mjs setup      applies what changed in server.json since the file PLAN_BEFORE, or all of it
 //   node bot.mjs announce   announces the version in version.json, once
 //   node bot.mjs setup announce   does both
-// All of it can be repeated safely: nothing is ever deleted, and what server.json does not name is left alone.
-import { appendFileSync, readFileSync } from 'node:fs';
+// What server.json does not name is left alone, and so are the changes made by hand on Discord.
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10';
 const TOKEN = process.env.DISCORD_BOT_TOKEN?.trim();
@@ -62,8 +62,9 @@ async function findServer() {
 const plain = name => name.replaceAll('\uFE0F', '').toLowerCase();
 const same = (channel, type, names) => channel.type === type && names.some(name => plain(name) === plain(channel.name));
 const typeOf = wanted => (wanted.channels ? CATEGORY : wanted.voice ? VOICE : TEXT);
-// By its name of today first, then by the names it had before.
-const locate = (channels, wanted) => channels.find(c => same(c, typeOf(wanted), [wanted.name])) ?? channels.find(c => same(c, typeOf(wanted), wanted.was ?? []));
+// By its name of today first, then by the names it had before. One renamed by hand still has its topic.
+const locate = (channels, wanted) => channels.find(c => same(c, typeOf(wanted), [wanted.name])) ?? channels.find(c => same(c, typeOf(wanted), wanted.was ?? []))
+  ?? channels.find(c => wanted.topic && c.type === typeOf(wanted) && c.topic === wanted.topic);
 const listed = plan.categories.flatMap(category => category.channels);
 const picture = name => `https://raw.githubusercontent.com/MrTrapatv/fendra/main/.github/discord/${name}`;
 
@@ -104,69 +105,99 @@ async function attempt(otherwise, change) {
   }
 }
 
-// Brings the server to what server.json says. What server.json does not name is left alone.
+// The settings that are not the same in the plan of before. Without one, all of them.
+const changed = (now, old) => Object.fromEntries(Object.entries(now).filter(([key, value]) => !old || JSON.stringify(value) !== JSON.stringify(old[key])));
+// Whether the things that both plans have are in a different order.
+const reordered = (now, old) => old && now.filter(x => old.includes(x)).join() !== old.filter(x => now.includes(x)).join();
+
+// Brings to the server what changed in server.json since `before`, the same file as it was the last time.
+// What did not change is not touched: a channel deleted or renamed by hand stays that way. Without `before`, everything is applied.
 async function setup() {
+  const file = process.env.PLAN_BEFORE;
+  const before = file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+  if (JSON.stringify(before) === JSON.stringify(plan)) return;
   const guild = await findServer();
   let me = await discord('GET', '/users/@me');
-  const file = (name, type) => `data:image/${type};base64,${readFileSync(here(name)).toString('base64')}`;
-  if (!me.avatar) me = await discord('PATCH', '/users/@me', { avatar: file('avatar.png', 'png') });
+  const image = `data:image/png;base64,${readFileSync(here('avatar.png')).toString('base64')}`;
+  if (!before && !me.avatar) me = await discord('PATCH', '/users/@me', { avatar: image });
 
   const all = await discord('GET', `/guilds/${guild.id}/roles`);
   const roles = {};
-  for (const { id, permissions, color, name, hoist } of plan.roles) {
-    const settings = { name, hoist, colors: { primary_color: color }, permissions: String(bits(permissions)) };
-    const found = all.find(r => r.name === name);
-    roles[id] = found ? await discord('PATCH', `/guilds/${guild.id}/roles/${found.id}`, settings) : await discord('POST', `/guilds/${guild.id}/roles`, settings);
-    say(`Role ${found ? 'updated' : 'created'}: ${name}`);
+  const roleSettings = r => ({ name: r.name, hoist: r.hoist, colors: { primary_color: r.color }, permissions: String(bits(r.permissions)) });
+  for (const wanted of plan.roles) {
+    const old = before?.roles.find(r => r.id === wanted.id);
+    const found = all.find(r => r.name === wanted.name) ?? (old && all.find(r => r.name === old.name));
+    if (found) roles[wanted.id] = found;
+    const news = changed(roleSettings(wanted), old && roleSettings(old));
+    if (!Object.keys(news).length || (old && !found)) continue;
+    roles[wanted.id] = found ? await discord('PATCH', `/guilds/${guild.id}/roles/${found.id}`, news) : await discord('POST', `/guilds/${guild.id}/roles`, news);
+    say(`Role ${found ? 'updated' : 'created'}: ${wanted.name}`);
   }
-  // Discord lets the bot arrange only what is below its own role, and only the owner can move that one up.
-  await attempt('Drag the Fendra role to the top in Server Settings > Roles, then run this again: the roles could not be put in order.',
-    () => discord('PATCH', `/guilds/${guild.id}/roles`, plan.roles.map(({ id }, i) => ({ id: roles[id].id, position: plan.roles.length - i }))));
-  await attempt(`Give the role ${roles[plan.ownerRole].name} to the owner by hand: the bot could not.`,
-    () => discord('PUT', `/guilds/${guild.id}/members/${guild.owner_id}/roles/${roles[plan.ownerRole].id}`));
+  if (!before || reordered(plan.roles.map(r => r.id), before.roles.map(r => r.id))) {
+    const present = plan.roles.filter(r => roles[r.id]);
+    // Discord lets the bot arrange only what is below its own role, and only the owner can move that one up.
+    await attempt('Put the roles in order by hand in Server Settings > Roles, with Fendra at the top: the bot could not.',
+      () => discord('PATCH', `/guilds/${guild.id}/roles`, present.map(({ id }, i) => ({ id: roles[id].id, position: present.length - i }))));
+  }
+  if (!before) {
+    await attempt(`Give the role ${roles[plan.ownerRole].name} to the owner by hand: the bot could not.`,
+      () => discord('PUT', `/guilds/${guild.id}/members/${guild.owner_id}/roles/${roles[plan.ownerRole].id}`));
+  }
 
   const channels = await discord('GET', `/guilds/${guild.id}/channels`);
-  const fresh = !locate(channels, listed.find(c => c.id === 'staff'));
   const who = { guild, me, roles };
   const ids = {};
-  const ensure = async (wanted, parent) => {
-    const settings = {
-      name: wanted.name, topic: wanted.topic, user_limit: wanted.limit, rate_limit_per_user: wanted.slow,
-      parent_id: parent?.id, permission_overwrites: access(wanted, who),
-    };
-    const found = locate(channels, wanted);
-    const made = found ? await discord('PATCH', `/channels/${found.id}`, settings) : await discord('POST', `/guilds/${guild.id}/channels`, { ...settings, type: typeOf(wanted) });
-    if (found) channels.splice(channels.indexOf(found), 1);
+  const channelSettings = c => ({ name: c.name, topic: c.topic, user_limit: c.limit, rate_limit_per_user: c.slow, permission_overwrites: access(c, who) });
+  const ensure = async (wanted, old, parent) => {
+    const found = locate(channels, wanted) ?? (old && locate(channels, old));
+    if (found && wanted.id) ids[wanted.id] = found.id;
+    const news = changed(channelSettings(wanted), old && channelSettings(old));
+    if (!Object.keys(news).length || (old && !found)) return found;
+    if (!old && parent) news.parent_id = parent.id;
+    const made = found ? await discord('PATCH', `/channels/${found.id}`, news) : await discord('POST', `/guilds/${guild.id}/channels`, { ...news, type: typeOf(wanted) });
     if (wanted.id) ids[wanted.id] = made.id;
     say(`${wanted.channels ? 'Category' : 'Channel'} ${found ? 'updated' : 'created'}: ${wanted.name}`);
     return made;
   };
+  const listedBefore = before?.categories.flatMap(category => category.channels);
   const order = [];
   for (const [position, category] of plan.categories.entries()) {
-    const parent = await ensure(category);
-    order.push({ id: parent.id, position });
-    for (const channel of category.channels) order.push({ id: (await ensure(channel, parent)).id, position: listed.indexOf(channel) });
+    const parent = await ensure(category, before?.categories.find(c => c.name === category.name));
+    if (parent) order.push({ id: parent.id, position });
+    for (const channel of category.channels) {
+      const made = await ensure(channel, listedBefore?.find(c => c.id === channel.id), parent);
+      if (made) order.push({ id: made.id, position: listed.indexOf(channel) });
+    }
   }
-  await discord('PATCH', `/guilds/${guild.id}/channels`, order);
+  if (!before || reordered(listed.map(c => c.id), listedBefore.map(c => c.id))) await discord('PATCH', `/guilds/${guild.id}/channels`, order);
 
-  // Only the first time, so later choices are respected: notifications for mentions only, verified email to write, media filter for everyone.
-  if (fresh) {
+  // A channel that is no longer wanted is deleted only while nobody has written in it.
+  for (const name of (plan.retired ?? []).filter(name => before && !before.retired?.includes(name))) {
+    const old = channels.find(c => same(c, TEXT, [name]));
+    if (!old) continue;
+    const used = (await discord('GET', `/channels/${old.id}/messages?limit=1`)).length;
+    if (!used) await discord('DELETE', `/channels/${old.id}`);
+    say(`Channel ${used ? 'kept, because it has messages' : 'deleted'}: ${name}`);
+  }
+
+  if (!before) {
+    // Notifications for mentions only, verified email to write, media filter for everyone.
     await discord('PATCH', `/guilds/${guild.id}`, {
-      icon: guild.icon ? undefined : file('avatar.png', 'png'), default_message_notifications: 1, verification_level: 1, explicit_content_filter: 2, system_channel_id: ids.general,
+      icon: guild.icon ? undefined : image, default_message_notifications: 1, verification_level: 1, explicit_content_filter: 2, system_channel_id: ids.general,
     });
+    const everyone = all.find(r => r.id === guild.id);
+    await discord('PATCH', `/guilds/${guild.id}/roles/${guild.id}`, { permissions: String(BigInt(everyone.permissions) & ~bits(['MENTION_EVERYONE'])) });
     say('Icon and safety settings applied.');
   }
-  const everyone = all.find(r => r.id === guild.id);
-  const loud = bits(['MENTION_EVERYONE']);
-  if (BigInt(everyone.permissions) & loud) {
-    await discord('PATCH', `/guilds/${guild.id}/roles/${guild.id}`, { permissions: String(BigInt(everyone.permissions) & ~loud) });
-    say('Members can no longer mention @everyone.');
-  }
 
-  for (const { channel, embeds, links } of plan.messages) {
-    const filled = embeds.map(({ title, description, image }) => ({
-      title, color: CYAN, image: image && { url: picture(image) },
-      description: description?.replace(/\{(\w+)\}/g, (_, id) => `<#${ids[id]}>`),
+  for (const message of plan.messages) {
+    const { channel, embeds, links } = message;
+    if (!ids[channel] || before?.messages.some(m => JSON.stringify(m) === JSON.stringify(message))) continue;
+    const filled = embeds.map(({ title, description, image: name }) => ({
+      title, color: CYAN, image: name && { url: picture(name) },
+      // A line about a channel that is not there any more is left out.
+      description: description?.split('\n').filter(line => [...line.matchAll(/\{(\w+)\}/g)].every(([, id]) => ids[id])).join('\n')
+        .replace(/\{(\w+)\}/g, (_, id) => `<#${ids[id]}>`),
     }));
     say(`Message in ${channel}: ${await post({ id: ids[channel] }, me, { embeds: filled, components: buttons(links) })}.`);
   }
@@ -196,15 +227,14 @@ async function announce() {
   const at = Date.parse(coming?.at) / 1000;
   const fields = [
     notes.en && { name: 'What\'s new', value: list(notes.en) },
-    notes.it && { name: 'Novità', value: list(notes.it) },
     at > Date.now() / 1000 && { name: `Fendra ${coming.version}`, value: `<t:${at}:D> · <t:${at}:R>` },
   ].filter(Boolean);
   const result = await post(channel, me, {
     embeds: [{
       title: `Fendra ${version}`, url: NEWS, color: CYAN, fields, image: { url: picture('updates.jpg') },
-      description: 'A new version is out. Already have Fendra? Update it from the main menu.\nÈ uscita una nuova versione. Hai già Fendra? Aggiornala dal menu principale.',
+      description: 'A new version is out. Already have Fendra? Update it from the main menu.',
     }],
-    components: buttons({ [size ? `Download · ${Math.round(size / 1048576)} MB` : 'Download']: path, 'All the news · Tutte le novità': NEWS }),
+    components: buttons({ [size ? `Download · ${Math.round(size / 1048576)} MB` : 'Download']: path, 'All the news': NEWS }),
   });
   say(`Fendra ${version}: ${result}.`);
 }
