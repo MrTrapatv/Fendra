@@ -330,5 +330,9 @@
   "maps": {
     "service": "https://yxumtypkgdqwwqkowcgs.supabase.co",
     "publicKey": "sb_publishable_UqApnsV600ppm1pPY3uYNQ_a-07eTB5"
+  },
+  "flowPoints": {
+    "factor": 7,
+    "power": 2.1
   }
 }
