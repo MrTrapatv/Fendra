@@ -334,6 +334,9 @@
   "flowPoints": {
     "factor": 5.6,
     "power": 2.3,
-    "rescale": true
+    "rescale": true,
+    "scaled": [
+      "8a63f2c2-3f6d-4941-bf51-7d92beafc8f9"
+    ]
   }
 }
