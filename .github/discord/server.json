@@ -102,6 +102,12 @@
           ],
           "access": "read",
           "topic": "New versions of Fendra and new videos"
+        },
+        {
+          "id": "ranked",
+          "name": "⭐・ranked-maps",
+          "access": "read",
+          "topic": "Every community map that becomes ranked"
         }
       ]
     },
@@ -255,7 +261,7 @@
         },
         {
           "title": "Welcome to Fendra",
-          "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  New versions and videos\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
+          "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  New versions and videos\n{ranked}  Discover new ranked maps\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
         }
       ],
       "links": {
@@ -320,5 +326,9 @@
   "videos": {
     "youtube": "UCQk4noLtrUfSZrsY8CYIe8Q",
     "since": "2026-12-30T00:00:00Z"
+  },
+  "maps": {
+    "service": "https://yxumtypkgdqwwqkowcgs.supabase.co",
+    "publicKey": "sb_publishable_UqApnsV600ppm1pPY3uYNQ_a-07eTB5"
   }
 }
