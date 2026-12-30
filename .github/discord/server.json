@@ -280,5 +280,37 @@
   ],
   "retired": [
     "🇮🇹・italiano"
-  ]
+  ],
+  "emoji": {
+    "👋": "welcome|benvenut|intro|presenta",
+    "📜": "rule|regol",
+    "📣": "update|announce|annunc|news|novit|changelog|patch",
+    "🎫": "ticket",
+    "❓": "help|support|aiuto|faq|question|domand",
+    "🐞": "bug|problem",
+    "💡": "idea|suggest|suggeri|feedback",
+    "🏆": "score|leaderboard|classific|tournament|torne|punteg",
+    "🎨": "skin|art|design",
+    "🎼": "map|mapp|editor",
+    "📸": "screenshot|image|immagin|photo|foto",
+    "🎬": "clip|video|media|trailer|content",
+    "🔴": "stream|live|twitch",
+    "🎵": "music|song|canzon|brani",
+    "😂": "meme",
+    "🤖": "bot|command|comand",
+    "🎉": "event|giveaway",
+    "🎭": "role|ruol",
+    "🔗": "link|social",
+    "📥": "download",
+    "📊": "poll|sondagg|vot",
+    "📋": "log",
+    "💤": "afk",
+    "🍿": "off-topic|offtopic|random",
+    "🔒": "staff|admin|moderat|privat|team",
+    "🧪": "test|beta",
+    "🎯": "match|partit|1v1|ranked",
+    "🎮": "multiplayer|gam|gioc|play|duo|squad|room|stanz",
+    "🎧": "lounge|voice|vocal|talk|general voice",
+    "💬": "general|chat"
+  }
 }

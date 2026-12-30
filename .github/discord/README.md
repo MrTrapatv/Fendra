@@ -3,6 +3,7 @@
 `bot.mjs` is the Fendra bot. It has no server of its own: GitHub Actions runs it (`.github/workflows/discord.yml`).
 
 - **setup**, when `server.json` changes on `main`: applies to the server only what changed in the file: roles, permissions, channels and messages. Whatever is deleted, renamed or changed by hand on Discord stays that way. To rename a channel, keep its `id` and add its old name to `was`. A channel listed in `retired` is deleted if nobody has written in it.
+- When the `emoji` list in `server.json` changes, every channel without an emoji at the start of its name gets one, chosen by the words in the name.
 - **announce**, when `version.json` changes on `main`: posts the new version in #updates. Each version is announced once. If its notes change, the message is corrected.
 
 The bot always looks offline on Discord, because it only connects when it has something to do.
