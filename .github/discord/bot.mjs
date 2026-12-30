@@ -192,6 +192,14 @@ async function setup() {
 
   if (JSON.stringify(before?.emoji) !== JSON.stringify(plan.emoji)) await decorate(guild);
 
+  // Channels made by hand that get another name, once.
+  for (const [name, better] of Object.entries(changed(plan.renamed ?? {}, before?.renamed ?? {}))) {
+    const old = channels.find(c => c.type !== CATEGORY && plain(c.name) === plain(name));
+    if (!old) continue;
+    await discord('PATCH', `/channels/${old.id}`, { name: better });
+    say(`Channel renamed: ${better}`);
+  }
+
   // A channel that is no longer wanted is deleted only while nobody has written in it.
   for (const name of (plan.retired ?? []).filter(name => before && !before.retired?.includes(name))) {
     const old = channels.find(c => same(c, TEXT, [name]));

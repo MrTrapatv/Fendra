@@ -293,7 +293,7 @@
     "🎨": "skin|art|design",
     "🎼": "map|mapp|editor",
     "📸": "screenshot|image|immagin|photo|foto",
-    "🎬": "clip|video|media|trailer|content",
+    "🎬": "clip|video|media|trailer|content|film|highlight",
     "🔴": "stream|live|twitch",
     "🎵": "music|song|canzon|brani",
     "😂": "meme",
@@ -312,5 +312,8 @@
     "🎮": "multiplayer|gam|gioc|play|duo|squad|room|stanz",
     "🎧": "lounge|voice|vocal|talk|general voice",
     "💬": "general|chat"
+  },
+  "renamed": {
+    "💬・filmati-e-highlights": "🎬・filmati-e-highlights"
   }
 }
