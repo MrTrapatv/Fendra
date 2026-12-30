@@ -18,12 +18,18 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_12, free, about 95 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_13, free, about 95 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_13
+
+- **Signing in on another PC:** no more alerts for friends and tiers you already had.
+- **Online maps:** more stable on slow networks, backgrounds no longer download while you play, and "More" can be tried again after a network error.
+- **Editor:** a length of 1/36 of a beat no longer shows as 1/32.
 
 ### What's new in 0.15.9_12
 
