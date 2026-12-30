@@ -83,7 +83,7 @@
             "welcome"
           ],
           "access": "read",
-          "topic": "Start here · Inizia da qui"
+          "topic": "Start here"
         },
         {
           "id": "rules",
@@ -92,7 +92,7 @@
             "rules"
           ],
           "access": "read",
-          "topic": "The rules of this server · Le regole del server"
+          "topic": "The rules of this server"
         },
         {
           "id": "updates",
@@ -101,7 +101,7 @@
             "updates"
           ],
           "access": "read",
-          "topic": "Every new version of Fendra · Ogni nuova versione di Fendra"
+          "topic": "Every new version of Fendra"
         }
       ]
     },
@@ -119,15 +119,7 @@
             "general",
             "generale"
           ],
-          "topic": "Talk about Fendra, in English"
-        },
-        {
-          "id": "italiano",
-          "name": "🇮🇹・italiano",
-          "was": [
-            "italiano"
-          ],
-          "topic": "Si parla di Fendra in italiano"
+          "topic": "Talk about Fendra"
         },
         {
           "id": "multiplayer",
@@ -135,7 +127,7 @@
           "was": [
             "multiplayer"
           ],
-          "topic": "Find players and share your room code · Trova giocatori e condividi il codice della stanza"
+          "topic": "Find players and share your room code"
         },
         {
           "id": "scores",
@@ -143,7 +135,7 @@
           "was": [
             "scores"
           ],
-          "topic": "Your best results and replays · I tuoi risultati migliori e i replay"
+          "topic": "Your best results and replays"
         },
         {
           "id": "maps",
@@ -154,7 +146,7 @@
           "pinners": [
             "mapper"
           ],
-          "topic": "Maps you made, and help with the editor · Le tue mappe, e aiuto con l'editor"
+          "topic": "Maps you made, and help with the editor"
         }
       ]
     },
@@ -171,7 +163,7 @@
             "bugs"
           ],
           "slow": 10,
-          "topic": "What happened, what you were doing, and your version of Fendra · Cosa è successo, cosa stavi facendo e la tua versione"
+          "topic": "What happened, what you were doing, and your version of Fendra"
         },
         {
           "id": "ideas",
@@ -180,7 +172,7 @@
             "ideas"
           ],
           "slow": 10,
-          "topic": "What would you like to see in Fendra? · Cosa vorresti in Fendra?"
+          "topic": "What would you like to see in Fendra?"
         }
       ]
     },
@@ -235,7 +227,7 @@
             "moderator",
             "helper"
           ],
-          "topic": "Only the staff can see this channel · Solo lo staff vede questo canale"
+          "topic": "Only the staff can see this channel"
         },
         {
           "id": "testing",
@@ -249,7 +241,7 @@
             "helper",
             "tester"
           ],
-          "topic": "For testers and staff · Per tester e staff"
+          "topic": "For testers and staff"
         }
       ]
     }
@@ -264,15 +256,11 @@
         {
           "title": "Welcome to Fendra",
           "description": "**Slice the rhythm.** Fendra is a free rhythm game for Windows where you never click: move your mouse or pen through each note, exactly on the beat.\n\n**Start here**\n{rules}  Read the rules\n{updates}  Follow every new version\n{general}  Say hello\n{multiplayer}  Find someone to play with\n{maps}  Share your maps\n{bugs}  Report a problem\n{ideas}  Suggest something"
-        },
-        {
-          "title": "Benvenuto su Fendra",
-          "description": "**Taglia il ritmo.** Fendra è un rhythm game gratuito per Windows in cui non si clicca mai: attraversi ogni nota con il mouse o la penna, esattamente a tempo.\n\n**Inizia da qui**\n{rules}  Leggi le regole\n{updates}  Segui ogni nuova versione\n{italiano}  Parla in italiano\n{multiplayer}  Trova qualcuno con cui giocare\n{maps}  Condividi le tue mappe\n{bugs}  Segnala un problema\n{ideas}  Proponi un'idea"
         }
       ],
       "links": {
         "Fendra 1.0 trailer": "https://www.youtube.com/watch?v=sXUskJ9b2kQ",
-        "Website · Sito": "https://fendra.it/",
+        "Website": "https://fendra.it/",
         "itch.io": "https://mrtrapa.itch.io/fendra",
         "YouTube": "https://www.youtube.com/@MrTrapaTV"
       }
@@ -286,12 +274,11 @@
         {
           "title": "Server rules",
           "description": "**1 · Respect everyone**\nNo insults, hate or harassment, in chat or in voice.\n\n**2 · No spam**\nNo advertising, invites to other servers or repeated messages.\n\n**3 · Keep it clean**\nNothing sexual, violent or illegal.\n\n**4 · Share what you may share**\nOnly post music, images and maps you have the right to share.\n\n**5 · Play fair**\nNo cheats. If you find a way to cheat, tell the staff privately.\n\n**6 · Use the right channel**\nIt helps everyone find things.\n\nThe staff may remove messages, time out or ban. The [Discord Terms](https://discord.com/terms) apply here too."
-        },
-        {
-          "title": "Regole del server",
-          "description": "**1 · Rispetta tutti**\nNiente insulti, odio o molestie, in chat e in vocale.\n\n**2 · Niente spam**\nNiente pubblicità, inviti ad altri server o messaggi ripetuti.\n\n**3 · Contenuti puliti**\nNiente di sessuale, violento o illegale.\n\n**4 · Condividi solo ciò che puoi**\nPubblica solo musica, immagini e mappe che hai il diritto di condividere.\n\n**5 · Gioca pulito**\nNiente trucchi. Se ne scopri uno, dillo allo staff in privato.\n\n**6 · Usa il canale giusto**\nCosì tutti trovano quello che cercano.\n\nLo staff può rimuovere messaggi, silenziare o bandire. Valgono anche i [Termini di Discord](https://discord.com/terms)."
         }
       ]
     }
+  ],
+  "retired": [
+    "🇮🇹・italiano"
   ]
 }
