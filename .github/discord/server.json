@@ -54,6 +54,13 @@
       ]
     },
     {
+      "id": "modder",
+      "name": "Map Modder",
+      "color": 16752474,
+      "hoist": true,
+      "permissions": []
+    },
+    {
       "id": "mapper",
       "name": "Mapper",
       "color": 16738996,
@@ -248,6 +255,16 @@
             "tester"
           ],
           "topic": "For testers and staff"
+        },
+        {
+          "id": "modding",
+          "name": "🔍・map-modding",
+          "visibleTo": [
+            "admin",
+            "moderator",
+            "modder"
+          ],
+          "topic": "Checking maps before they are ranked. Read the pinned rules first"
         }
       ]
     }
@@ -280,6 +297,32 @@
         {
           "title": "Server rules",
           "description": "**1 · Respect everyone**\nNo insults, hate or harassment, in chat or in voice.\n\n**2 · No spam**\nNo advertising, invites to other servers or repeated messages.\n\n**3 · Keep it clean**\nNothing sexual, violent or illegal.\n\n**4 · Share what you may share**\nOnly post music, images and maps you have the right to share.\n\n**5 · Play fair**\nNo cheats. If you find a way to cheat, tell the staff privately.\n\n**6 · Use the right channel**\nIt helps everyone find things.\n\nThe staff may remove messages, time out or ban. The [Discord Terms](https://discord.com/terms) apply here too."
+        }
+      ]
+    },
+    {
+      "channel": "modding",
+      "pin": true,
+      "embeds": [
+        {
+          "image": "modders.jpg"
+        },
+        {
+          "title": "Map Modder rules",
+          "description": "A ranked map counts for the leaderboard. It must be **well structured** and **playable** from the first note to the last.\n\n**What a good map needs**\n- **On the beat:** the BPM is right and every note follows a sound you can hear.\n- **Good structure:** calm parts of the song are calmer, strong parts are harder.\n- **Natural movement:** you can reach each note from the one before. No impossible jumps.\n- **Fair difficulty:** no sudden spikes, and each level is a clear step up from the one below.\n- **Easy to read:** no random, piled up or surprise notes.\n- **Finished:** it covers the song, with the right title and artist.\n\n**How to check a map**\n1. Play every difficulty from start to end.\n2. Write what to fix and when, for example: \"1:24, this double is too fast\".\n3. Say what already works, too.\n4. Play it again after the mapper has changed it.\n\n**Be fair**\n- Never judge your own map. Ask another modder.\n- Friends and strangers get the same treatment.\n- Talk about the map, not about the person.\n- A \"no\" always comes with a reason and advice.\n- Not sure? Ask here before you decide."
+        }
+      ]
+    },
+    {
+      "channel": "staff",
+      "pin": true,
+      "embeds": [
+        {
+          "image": "staff.jpg"
+        },
+        {
+          "title": "Staff rules",
+          "description": "**1 · Set the example**\nThe server rules apply to us first. Stay calm and polite, even when others are not.\n\n**2 · Be fair**\nSame rules for everyone. No favors for friends, and do not handle cases you are part of.\n\n**3 · Use your powers only when needed**\nNever for jokes, arguments or personal reasons.\n\n**4 · Warn first**\nWarning, then time out, then ban. Act at once only for serious things: hate, threats, scams or illegal content.\n\n**5 · Write it down**\nAfter every time out, kick or ban, write here who, what happened and why.\n\n**6 · What is said here stays here**\nNo screenshots or private details outside this channel.\n\n**7 · No spoilers**\nDo not talk about new features or dates before they are announced.\n\n**8 · Protect your account**\nTurn on two-factor authentication and never share your password or codes.\n\n**9 · Not sure? Ask**\nAsk here, or ask the Founder, before you act."
         }
       ]
     }
