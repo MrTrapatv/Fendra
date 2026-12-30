@@ -18,12 +18,19 @@
 
 ### [⬇ Download the Fendra demo for Windows](https://github.com/MrTrapatv/fendra/raw/main/download/Fendra_Windows.zip)
 
-Demo version 0.15.9_2, free, about 92 MB. For Windows 10 or 11, 64 bit.
+Demo version 0.15.9_3, free, about 92 MB. For Windows 10 or 11, 64 bit.
 
 1. Download the zip and extract it into a folder.
 2. Open `Fendra.exe`. There is nothing to install.
 3. Windows may show "Windows protected your PC", because the game is new and has no paid signature. Choose **More info**, then **Run anyway**.
 4. Start with the **Tutorial**, under Play.
+
+### What's new in 0.15.9_3
+
+- **Accounts start at 0:** FP, tier and goals earned without an account no longer show on an account you create or sign in to. They stay on your PC for when you play without one.
+- **Shared PC:** each account has its own results, goals and replays. On a new PC, an account gets its results back from the server.
+- **Offline results** still waiting to be sent are kept if you get signed out.
+- **What's new window:** it now also opens after an update if you skipped the tutorial.
 
 ### What's new in 0.15.9_2
 
