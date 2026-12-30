@@ -1,9 +1,10 @@
 // The Fendra bot for Discord. It runs on GitHub Actions, only when there is something to do:
 //   node bot.mjs setup      applies what changed in server.json since the file PLAN_BEFORE, or all of it
 //   node bot.mjs announce   announces the version in version.json, once
+//   node bot.mjs videos     posts the new videos of the YouTube channel, once each
 //   node bot.mjs setup announce   does both
 // What server.json does not name is left alone, and so are the changes made by hand on Discord.
-import { appendFileSync, existsSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10';
 const TOKEN = process.env.DISCORD_BOT_TOKEN?.trim();
@@ -271,9 +272,63 @@ async function announce() {
   say(`Fendra ${version}: ${result}.`);
 }
 
-const jobs = process.argv.slice(2).map(name => ({ setup, announce })[name]);
+// The latest videos of the YouTube channel, newest first. YouTube sometimes refuses for a moment.
+async function uploads() {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const answer = await fetch(`${process.env.YOUTUBE || 'https://www.youtube.com'}/feeds/videos.xml?channel_id=${plan.videos.youtube}`, { signal: AbortSignal.timeout(20_000) });
+      if (!answer.ok) throw new Error(`YouTube answered ${answer.status}`);
+      return [...(await answer.text()).matchAll(/<yt:videoId>([\w-]{11})<\/yt:videoId>[^]*?<published>([^<]+)<\/published>/g)].map(([, id, date]) => ({ id, at: Date.parse(date) }));
+    } catch (error) {
+      if (attempt === 4) throw error;
+      await new Promise(done => setTimeout(done, attempt * 5000));
+    }
+  }
+}
+
+// Posts the new videos in the updates channel, each one once. The file VIDEOS_SEEN remembers them between one run and the next,
+// so a post deleted by hand does not come back.
+async function videos() {
+  const file = process.env.VIDEOS_SEEN;
+  const memory = file && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { seen: [] };
+  const remember = () => file && writeFileSync(file, JSON.stringify(memory));
+  let latest;
+  try {
+    latest = await uploads();
+  } catch (error) {
+    // The next run is minutes away: it is a problem only when it lasts.
+    memory.failing ??= Date.now();
+    const long = Date.now() - memory.failing > 6 * 3600_000;
+    if (long) memory.failing = Date.now();
+    remember();
+    if (long) throw new Error(`The videos could not be read for hours. ${error.message}`);
+    return say(`No answer about the videos, trying again at the next run. ${error.message}`);
+  }
+  delete memory.failing;
+  const fresh = latest.filter(video => video.at >= Date.parse(plan.videos.since) && !memory.seen.includes(video.id)).reverse();
+  if (fresh.length) {
+    const guild = await findServer();
+    const me = await discord('GET', '/users/@me');
+    const channel = locate(await discord('GET', `/guilds/${guild.id}/channels`), listed.find(c => c.id === 'updates'));
+    if (!channel) throw new Error('There is no updates channel.');
+    const posted = (await discord('GET', `/channels/${channel.id}/messages?limit=100`)).filter(m => m.author.id === me.id).map(m => m.content).join('\n');
+    for (const { id } of fresh) {
+      const link = `https://www.youtube.com/watch?v=${id}`;
+      // Discord turns the link into the player, with title and picture.
+      if (!posted.includes(link)) await discord('POST', `/channels/${channel.id}/messages`, { content: `**New video on YouTube**\n${link}`, allowed_mentions: { parse: [] } });
+      memory.seen.push(id);
+      remember();
+      say(`Video ${posted.includes(link) ? 'already there' : 'sent'}: ${link}`);
+    }
+  } else {
+    say('No new videos.');
+  }
+  remember();
+}
+
+const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos })[name]);
 if (!jobs.length || jobs.includes(undefined)) {
-  console.error('Usage: node bot.mjs [setup] [announce]');
+  console.error('Usage: node bot.mjs [setup] [announce] [videos]');
   process.exitCode = 2;
 } else if (!TOKEN) {
   say('The bot is off: the secret DISCORD_BOT_TOKEN is missing.');
