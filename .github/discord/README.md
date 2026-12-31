@@ -9,7 +9,7 @@
   - **videos** posts in #updates every new video of the YouTube channel in `videos`, published after `since`.
   - **maps** posts in #ranked-maps every community map that becomes ranked, once, from the same public list that the site reads. The max FP of each difficulty use `flowPoints`: change it when the game changes how it counts them, and the posts already there are corrected at the next run.
   - **links** gives the role in `links.role` to the players who linked Discord to their Fendra account, and takes it back when they unlink it. The game server keeps the list. The bot proves who it is with a key made from its token: when the token is reset, the run writes the new fingerprint of the key in its log, and that goes in `fendra_admin.discord_key` in the database. The logs never name a player.
-  - **notices** posts the messages for private channels, which wait in `fendra_admin.discord_notices` in the database. Their text never goes in this repository or in the logs.
+  - **notices** posts the messages for private channels, which wait in `fendra_admin.discord_notices` in the database. Their text never goes in this repository or in the logs. A line like `![name](https://...)` becomes an attached picture. A notice waits while anyone outside the roles of that channel in `server.json` can see it.
 
 The bot always looks offline on Discord, because it only connects when it has something to do.
 
