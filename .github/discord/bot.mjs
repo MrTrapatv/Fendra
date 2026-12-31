@@ -488,7 +488,7 @@ async function notices() {
         say(`A notice waits: no channel fits ${place}. With a similar name: ${close.join('; ') || 'none'}. Channels seen: ${channels.length}.`);
       }
       if (ping && !role) say(`A notice waits: there is no role for ${ping}.`);
-      failed++;
+      // It goes out at the first run that finds them: an error every 15 minutes would only fill the owner's mailbox.
       continue;
     }
     if ((await ask('discord_notice_take', { p_id: id })).data !== true) continue;
