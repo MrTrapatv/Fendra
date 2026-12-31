@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_13",
+ "version": "0.15.9_14",
  "notes": {
-  "it": "Correzioni: entrando da un altro PC non compaiono più avvisi per amici e gradi che avevi già, e le mappe online sono più stabili con la rete lenta. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "Fixes: signing in on another PC no longer shows alerts for friends and tiers you already had, and online maps are more stable on slow networks. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Avvio nuovo: una finestrella con la barra mostra che cosa sta caricando il gioco. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "New start: a small window with a progress bar shows what the game is loading. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_13_Windows.zip",
-   "size": 99099561,
-   "sha256": "5fc22902ef8c296a0f8a5ad4b70e1e545a3dfbc69b01bf6e44419a502b768f95"
+   "path": "download/Fendra_0_15_9_14_Windows.zip",
+   "size": 99392462,
+   "sha256": "4fba1ab2755b12ed6e386226c2dbe859208bace5da3d0a47f48ba7b81c689848"
   }
  }
 }
