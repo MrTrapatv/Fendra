@@ -483,7 +483,10 @@ async function notices() {
     const channel = wanted && (locate(channels, wanted) ?? only(channels.filter(hidden), wanted));
     const role = group && (roles.find(r => r.name === group.name) ?? only(roles.filter(r => !r.managed), group));
     if (!channel || (ping && !role)) {
-      if (!channel) say(`A notice waits: the bot does not see the channel ${place} (${channels.filter(hidden).length} private ones seen).`);
+      if (!channel) {
+        const close = channels.filter(c => wanted?.like && c.name.toLowerCase().includes(wanted.like)).map(c => `type ${c.type}${hidden({ ...c, type: TEXT }) ? ', private' : ''}`);
+        say(`A notice waits: no channel fits ${place}. With a similar name: ${close.join('; ') || 'none'}. Channels seen: ${channels.length}.`);
+      }
       if (ping && !role) say(`A notice waits: there is no role for ${ping}.`);
       failed++;
       continue;
