@@ -39,7 +39,7 @@ jobs:
         run: |
           before=$(cat seen.json 2>/dev/null || true)
           code=0
-          node .github/discord/bot.mjs videos maps links || code=$?
+          node .github/discord/bot.mjs videos maps links notices || code=$?
           if [ "$before" != "$(cat seen.json 2>/dev/null || true)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
           echo "at=$(date +%s)" >> "$GITHUB_OUTPUT"
           exit $code

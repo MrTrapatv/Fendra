@@ -4,6 +4,7 @@
 //   node bot.mjs videos     posts the new videos of the YouTube channel, once each
 //   node bot.mjs maps       posts the community maps that became ranked, once each
 //   node bot.mjs links      gives the role Linked to the players who linked Discord to their Fendra account, and takes it back
+//   node bot.mjs notices    posts the notices for the private channels, which the game server keeps
 // More than one can be given: if one does not work, the others go on.
 // What server.json does not name is left alone, and so are the changes made by hand on Discord.
 import { createHash, createHmac } from 'node:crypto';
@@ -404,18 +405,21 @@ const maps = () => feed('ranked maps', 'ranked', async () => {
   });
 });
 
+const KEY = TOKEN && createHmac('sha256', TOKEN).update('fendra discord links').digest('hex');
+
+// Asks the game server something that only the bot may know.
+async function ask(name, body) {
+  const answer = await fetch(`${process.env.LINKS || plan.maps.service}/rest/v1/rpc/${name}`, {
+    method: 'POST', headers: { apikey: plan.maps.publicKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_key: KEY, ...body }), signal: AbortSignal.timeout(20_000),
+  });
+  const text = await answer.text();
+  return { ok: answer.ok, status: answer.status, data: text ? JSON.parse(text) : null };
+}
+
 // Who linked Discord to a Fendra account has the role `links.role`. The game server keeps the list and says who is missing it.
 // The bot shows a key made from its token, and the server knows only the fingerprint of that key. No name or ID is ever written here: these logs are public.
 async function links() {
-  const key = createHmac('sha256', TOKEN).update('fendra discord links').digest('hex');
-  const ask = async (name, body) => {
-    const answer = await fetch(`${process.env.LINKS || plan.maps.service}/rest/v1/rpc/${name}`, {
-      method: 'POST', headers: { apikey: plan.maps.publicKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_key: key, ...body }), signal: AbortSignal.timeout(20_000),
-    });
-    const text = await answer.text();
-    return { ok: answer.ok, status: answer.status, data: text ? JSON.parse(text) : null };
-  };
   const wait = why => say(`Links not checked, trying again at the next run. ${why}`);
   let list;
   try {
@@ -423,7 +427,7 @@ async function links() {
   } catch (error) {
     return wait(error.message);
   }
-  if (list.data?.message === 'not_admin') return wait(`The game server does not know this bot yet. Fingerprint of its key: ${createHash('sha256').update(key).digest('hex')}`);
+  if (list.data?.message === 'not_admin') return wait(`The game server does not know this bot yet. Fingerprint of its key: ${createHash('sha256').update(KEY).digest('hex')}`);
   if (!list.ok) return wait(`The game server answered ${list.status}.`);
   const { give, take } = list.data;
   if (!give.length && !take.length) return say('No new links.');
@@ -450,9 +454,48 @@ async function links() {
   if (!saved.ok) throw new Error(`The game server did not save the links: ${saved.status}.`);
 }
 
-const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos, maps, links })[name]);
+// Posts the notices for the private channels, which the game server keeps: this repository and these logs are public, so their text never comes here.
+// Each notice is taken before it is posted: if something breaks in between it is not posted, rather than posted twice.
+async function notices() {
+  const wait = why => say(`Notices not checked, trying again at the next run. ${why}`);
+  let list;
+  try {
+    list = await ask('discord_notices', {});
+  } catch (error) {
+    return wait(error.message);
+  }
+  if (!list.ok) return wait(`The game server answered ${list.status}.`);
+  if (!list.data.length) return say('No new notices.');
+
+  const guild = await findServer();
+  const channels = await discord('GET', `/guilds/${guild.id}/channels`);
+  const roles = await discord('GET', `/guilds/${guild.id}/roles`);
+  let failed = 0;
+  for (const { id, channel: place, ping, body } of list.data) {
+    const wanted = listed.find(c => c.id === place);
+    const channel = wanted && locate(channels, wanted);
+    const role = ping && roles.find(r => r.name === plan.roles.find(known => known.id === ping)?.name);
+    if (!channel || (ping && !role)) {
+      failed++;
+      continue;
+    }
+    if ((await ask('discord_notice_take', { p_id: id })).data !== true) continue;
+    try {
+      await discord('POST', `/channels/${channel.id}/messages`, {
+        content: role ? `<@&${role.id}> ${body}` : body, allowed_mentions: { parse: [], roles: role ? [role.id] : [] },
+      });
+      say('Notice sent.');
+    } catch (error) {
+      failed++;
+      say(`A notice was not sent. ${error.message}`);
+    }
+  }
+  if (failed) throw new Error(`${failed} notices could not be sent.`);
+}
+
+const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos, maps, links, notices })[name]);
 if (!jobs.length || jobs.includes(undefined)) {
-  console.error('Usage: node bot.mjs [setup] [announce] [videos] [maps] [links]');
+  console.error('Usage: node bot.mjs [setup] [announce] [videos] [maps] [links] [notices]');
   process.exitCode = 2;
 } else if (!TOKEN) {
   say('The bot is off: the secret DISCORD_BOT_TOKEN is missing.');
