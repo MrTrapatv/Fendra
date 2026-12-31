@@ -33,12 +33,20 @@ function say(text) {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n`);
 }
 
-async function discord(method, path, body) {
+function form(body, files) {
+  const data = new FormData();
+  data.set('payload_json', JSON.stringify(body));
+  files.forEach(([name, blob], i) => data.set(`files[${i}]`, blob, name));
+  return data;
+}
+
+// With `files`, a list of [name, blob], the message carries them as attachments.
+async function discord(method, path, body, files) {
   for (let attempt = 1; ; attempt++) {
     const answer = await fetch(API + path, {
       method,
-      headers: { Authorization: `Bot ${TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': `DiscordBot (${GAME}, 1.0)` },
-      body: body && JSON.stringify(body),
+      headers: { Authorization: `Bot ${TOKEN}`, ...(!files && { 'Content-Type': 'application/json' }), 'User-Agent': `DiscordBot (${GAME}, 1.0)` },
+      body: files ? form(body, files) : body && JSON.stringify(body),
       signal: AbortSignal.timeout(30_000),
     });
     if (answer.ok) return answer.status === 204 ? null : answer.json();
@@ -456,6 +464,22 @@ async function links() {
 
 // Posts the notices for the private channels, which the game server keeps: this repository and these logs are public, so their text never comes here.
 // Each notice is taken before it is posted: if something breaks in between it is not posted, rather than posted twice.
+// A line like ![name](https://...) in a notice is a picture: the bot downloads it and attaches it. Its address may be private, so it is never written here.
+const PICTURE = /^!\[([^\]]*)\]\((https:\/\/[^)\s]+)\)$/;
+async function attachments(body) {
+  const files = [];
+  for (const line of body.split('\n')) {
+    const [, name, url] = line.trim().match(PICTURE) ?? [];
+    if (!url) continue;
+    const answer = await fetch(url, { signal: AbortSignal.timeout(30_000) }).catch(() => null);
+    const type = answer?.headers.get('content-type')?.split(';')[0];
+    const kind = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' }[type];
+    if (!answer?.ok || !kind) return null;
+    files.push([`${name.replace(/[^\w-]+/g, '-') || 'picture'}.${kind}`, await answer.blob()]);
+  }
+  return files;
+}
+
 async function notices() {
   const wait = why => say(`Notices not checked, trying again at the next run. ${why}`);
   let list;
@@ -491,12 +515,27 @@ async function notices() {
       // It goes out at the first run that finds them: an error every 15 minutes would only fill the owner's mailbox.
       continue;
     }
+    // Only the roles that the plan lets in, and the people the owner added one by one, may see a notice.
+    const may = plan.roles.filter(known => wanted.visibleTo?.includes(known.id));
+    const strangers = channel.permission_overwrites.filter(o => o.type === ROLE && o.id !== guild.id && BigInt(o.allow ?? 0) & bits(['VIEW_CHANNEL']))
+      .map(o => roles.find(r => r.id === o.id)).filter(r => r && !r.managed && r !== role && !may.some(known => known.name === r.name));
+    if (!hidden(channel) || strangers.length) {
+      say(`A notice waits: ${hidden(channel) ? `${strangers.length} other roles` : 'everyone'} can see ${place}.`);
+      continue;
+    }
+    const files = await attachments(body);
+    if (!files) {
+      say('A notice waits: a picture could not be downloaded.');
+      continue;
+    }
+    const text = body.split('\n').filter(line => !PICTURE.test(line.trim())).join('\n').trim();
     if ((await ask('discord_notice_take', { p_id: id })).data !== true) continue;
     try {
       await discord('POST', `/channels/${channel.id}/messages`, {
-        content: role ? `<@&${role.id}> ${body}` : body, allowed_mentions: { parse: [], roles: role ? [role.id] : [] },
-      });
-      say('Notice sent.');
+        // Flag 4: no preview under the links.
+        content: role ? `<@&${role.id}> ${text}` : text, flags: 4, allowed_mentions: { parse: [], roles: role ? [role.id] : [] },
+      }, files.length ? files : undefined);
+      say(`Notice sent${files.length ? `, with ${files.length} pictures` : ''}.`);
     } catch (error) {
       failed++;
       say(`A notice was not sent. ${error.message}`);
