@@ -72,7 +72,8 @@
       "name": "Tester",
       "color": 11832575,
       "hoist": false,
-      "permissions": []
+      "permissions": [],
+      "like": "test"
     },
     {
       "id": "linked",
@@ -264,7 +265,8 @@
             "helper",
             "tester"
           ],
-          "topic": "For testers and staff"
+          "topic": "For testers and staff",
+          "like": "test"
         },
         {
           "id": "modding",
