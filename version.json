@@ -1,8 +1,8 @@
 {
- "version": "0.15.9_15",
+ "version": "0.15.9_16",
  "notes": {
-  "it": "Chat nuova: canali, privati e giocatori in linea fianco a fianco, con luci che seguono la musica. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
-  "en": "New chat: channels, private messages and online players side by side, with lights that follow the music. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
+  "it": "Chat corretta: numeri giusti, messaggi che restano se cade la rete. Il 10 gennaio esce Fendra 1.0: FP, gradi, classifiche, obiettivi e statistiche ripartono da zero per tutti.",
+  "en": "Chat fixed: correct counts, messages stay if the network drops. Fendra 1.0 comes out on January 10: FP, tiers, leaderboards, goals and statistics start again from zero for everyone."
  },
  "coming": {
   "version": "1.0",
@@ -10,9 +10,9 @@
  },
  "files": {
   "Windows": {
-   "path": "download/Fendra_0_15_9_15_Windows.zip",
-   "size": 99414691,
-   "sha256": "1fd4fa2006a79b26cc6506e69d79b1083b2d8305829c48e7ae2772b2cae5ec06"
+   "path": "download/Fendra_0_15_9_16_Windows.zip",
+   "size": 99414400,
+   "sha256": "38dacb077dd85f312112aaf1e4cdff843e601716e4fb4ca006383a4fc08f71e7"
   }
  }
 }
