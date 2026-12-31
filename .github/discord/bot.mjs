@@ -3,9 +3,10 @@
 //   node bot.mjs announce   announces the version in version.json, once
 //   node bot.mjs videos     posts the new videos of the YouTube channel, once each
 //   node bot.mjs maps       posts the community maps that became ranked, once each
+//   node bot.mjs links      gives the role Linked to the players who linked Discord to their Fendra account, and takes it back
 // More than one can be given: if one does not work, the others go on.
 // What server.json does not name is left alone, and so are the changes made by hand on Discord.
-import { createHash } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 const API = process.env.DISCORD_API || 'https://discord.com/api/v10';
@@ -403,9 +404,55 @@ const maps = () => feed('ranked maps', 'ranked', async () => {
   });
 });
 
-const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos, maps })[name]);
+// Who linked Discord to a Fendra account has the role `links.role`. The game server keeps the list and says who is missing it.
+// The bot shows a key made from its token, and the server knows only the fingerprint of that key. No name or ID is ever written here: these logs are public.
+async function links() {
+  const key = createHmac('sha256', TOKEN).update('fendra discord links').digest('hex');
+  const ask = async (name, body) => {
+    const answer = await fetch(`${process.env.LINKS || plan.maps.service}/rest/v1/rpc/${name}`, {
+      method: 'POST', headers: { apikey: plan.maps.publicKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_key: key, ...body }), signal: AbortSignal.timeout(20_000),
+    });
+    const text = await answer.text();
+    return { ok: answer.ok, status: answer.status, data: text ? JSON.parse(text) : null };
+  };
+  const wait = why => say(`Links not checked, trying again at the next run. ${why}`);
+  let list;
+  try {
+    list = await ask('discord_sync', {});
+  } catch (error) {
+    return wait(error.message);
+  }
+  if (list.data?.message === 'not_admin') return wait(`The game server does not know this bot yet. Fingerprint of its key: ${createHash('sha256').update(key).digest('hex')}`);
+  if (!list.ok) return wait(`The game server answered ${list.status}.`);
+  const { give, take } = list.data;
+  if (!give.length && !take.length) return say('No new links.');
+
+  const guild = await findServer();
+  const role = (await discord('GET', `/guilds/${guild.id}/roles`)).find(r => r.name === plan.roles.find(wanted => wanted.id === plan.links.role).name);
+  if (!role) throw new Error('The role for linked players is not on the server.');
+  const done = { p_given: [], p_absent: [], p_taken: [] };
+  let failed = 0;
+  const change = async (method, id, yes, no) => {
+    try {
+      await discord(method, `/guilds/${guild.id}/members/${id}/roles/${role.id}`);
+      yes.push(id);
+    } catch (error) {
+      if (/: 404 /.test(error.message)) no.push(id);
+      else failed++;
+    }
+  };
+  for (const id of give) await change('PUT', id, done.p_given, done.p_absent);
+  for (const id of take) await change('DELETE', id, done.p_taken, done.p_taken);
+  const saved = await ask('discord_done', done);
+  say(`Linked role: ${done.p_given.length} given, ${done.p_taken.length} taken back, ${done.p_absent.length} not on the server.`);
+  if (failed) throw new Error(`${failed} players could not be changed: check that the role of the bot is above ${role.name}.`);
+  if (!saved.ok) throw new Error(`The game server did not save the links: ${saved.status}.`);
+}
+
+const jobs = process.argv.slice(2).map(name => ({ setup, announce, videos, maps, links })[name]);
 if (!jobs.length || jobs.includes(undefined)) {
-  console.error('Usage: node bot.mjs [setup] [announce] [videos] [maps]');
+  console.error('Usage: node bot.mjs [setup] [announce] [videos] [maps] [links]');
   process.exitCode = 2;
 } else if (!TOKEN) {
   say('The bot is off: the secret DISCORD_BOT_TOKEN is missing.');

@@ -73,9 +73,19 @@
       "color": 11832575,
       "hoist": false,
       "permissions": []
+    },
+    {
+      "id": "linked",
+      "name": "Linked",
+      "color": 6808563,
+      "hoist": false,
+      "permissions": []
     }
   ],
   "ownerRole": "founder",
+  "links": {
+    "role": "linked"
+  },
   "categories": [
     {
       "name": "INFORMATION",
