@@ -473,9 +473,18 @@ async function notices() {
   let failed = 0;
   for (const { id, channel: place, ping, body } of list.data) {
     const wanted = listed.find(c => c.id === place);
-    const channel = wanted && locate(channels, wanted);
-    const role = ping && roles.find(r => r.name === plan.roles.find(known => known.id === ping)?.name);
+    const group = plan.roles.find(known => known.id === ping);
+    // One renamed by hand is found by the word in `like`, but only if a single one fits and, for a channel, only if not everyone sees it.
+    const only = (all, { like } = {}) => {
+      const fit = like ? all.filter(x => x.name.toLowerCase().includes(like)) : [];
+      return fit.length === 1 ? fit[0] : undefined;
+    };
+    const hidden = c => c.type === TEXT && c.permission_overwrites?.some(o => o.id === guild.id && BigInt(o.deny ?? 0) & bits(['VIEW_CHANNEL']));
+    const channel = wanted && (locate(channels, wanted) ?? only(channels.filter(hidden), wanted));
+    const role = group && (roles.find(r => r.name === group.name) ?? only(roles.filter(r => !r.managed), group));
     if (!channel || (ping && !role)) {
+      if (!channel) say(`A notice waits: the bot does not see the channel ${place} (${channels.filter(hidden).length} private ones seen).`);
+      if (ping && !role) say(`A notice waits: there is no role for ${ping}.`);
       failed++;
       continue;
     }
